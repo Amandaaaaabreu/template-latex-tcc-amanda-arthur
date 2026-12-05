@@ -1,7 +1,7 @@
 \chapter{Revisão Estruturada da Literatura}
 \label{cap:revisao-literatura}
 
-Esta seção apresenta o panorama do estado da arte sobre o uso de testes de mutação para avaliar a eficácia de suítes de testes automatizados, com ênfase no contexto de aplicações web. A investigação foi conduzida por meio de uma Revisão Estruturada da Literatura (RSL), estruturada para mapear as principais abordagens, métricas comparativas, ferramentas utilizadas e lacunas científicas existentes na área.
+Esta seção apresenta o panorama do estado da arte sobre o uso de testes de mutação para avaliar a eficácia de suítes de testes automatizados, com ênfase no contexto de aplicações web. A investigação foi conduzida por meio de uma Revisão Estruturada da Literatura (REL), estruturada para mapear as principais abordagens, métricas comparativas, ferramentas utilizadas e lacunas científicas existentes na área.
 
 \section{Planejamento e Protocolo}
 \label{sec:planejamento-protocolo}
@@ -52,7 +52,7 @@ Para finalizar a construção da expressão de busca, adicionou-se o operador l�
 
 Com a string de busca devidamente estruturada, procedeu-se à execução da busca automatizada na base de dados digital Scopus no dia 17 de setembro de 2026, retornando um total de 238 artigos brutos. Em seguida, aplicou-se um filtro temporal para selecionar apenas publicações do período de 2010 até o presente momento, o que reduziu a amostragem para 179 artigos.
 
-Esses registros foram importados para a ferramenta Evidentia, ambiente utilizado para o gerenciamento do protocolo da RSL. Nessa etapa de importação, identificou-se que 4 arquivos encontravam-se corrompidos, restando um corpus inicial de 175 artigos válidos para análise.
+Esses registros foram importados para a ferramenta Evidentia, ambiente utilizado para o gerenciamento do protocolo da REL. Nessa etapa de importação, identificou-se que 4 arquivos encontravam-se corrompidos, restando um corpus inicial de 175 artigos válidos para análise.
 
 A partir desse conjunto, estabeleceram-se os critérios formais de inclusão e exclusão para orientar triagem dos estudos, conforme sintetizado na Tabela~\ref{tab:criterios-inclusao-exclusao}.
 
@@ -183,8 +183,6 @@ O MAEWU altera o DOM no navegador e só exige a URL da aplicação e a suíte de
     \end{tabular}
     \legend{Fonte: Autor (2026).}
 \end{table}
-
-O PIT é a ferramenta de propósito geral mais usada (sete estudos), descrita como de ponta e capaz de alterar o \textit{bytecode} Java \cite{assylbekov2013, ahmed2016, zhang2022}. \citeonline{ashong2026} ressalvam que as ferramentas que alteram o código-fonte geram menos mutantes, mais fáceis de entender. O Major, integrado ao compilador Java, é usado em quatro estudos \cite{just2014, zhang2019, zhang2022}. O MuJava, usado em sete estudos, é bem estabelecido, mas descrito como desatualizado, e seu \textit{plugin} MuClipse não é mantido desde 2011 \cite{ramler2012, ashong2025a}. \citeonline{ramler2012} fazem a avaliação mais direta de maturidade: aplicam cinco ferramentas Java (Jumble, MuClipse, Simple Jester, Javalanche e PIT) a quatro suítes e concluem que atingiram um nível aceitável, com limitações técnicas, pois 10\% das execuções não produziram escore válido e a configuração exigiu \textit{scripts} de \textit{build}. O LittleDarwin e o MediumDarwin são ferramentas de pesquisa de um mesmo grupo.
 
 O PIT é a ferramenta de propósito geral mais usada (sete estudos), descrita como de ponta e capaz de alterar o \textit{bytecode} Java \cite{assylbekov2013, ahmed2016, zhang2022}. \citeonline{ashong2026} ressalvam que as ferramentas que alteram o código-fonte geram menos mutantes, mais fáceis de entender. O Major, integrado ao compilador Java, é usado em quatro estudos \cite{just2014, zhang2019, zhang2022}. O MuJava, usado em sete estudos, é bem estabelecido, mas descrito como desatualizado, e seu \textit{plugin} MuClipse não é mantido desde 2011 \cite{ramler2012, ashong2025a}. \citeonline{ramler2012} fazem a avaliação mais direta de maturidade: aplicam cinco ferramentas Java (Jumble, MuClipse, Simple Jester, Javalanche e PIT) a quatro suítes e concluem que atingiram um nível aceitável, com limitações técnicas, pois 10\% das execuções não produziram escore válido e a configuração exigiu \textit{scripts} de \textit{build}. O LittleDarwin e o MediumDarwin são ferramentas de pesquisa de um mesmo grupo.
 
