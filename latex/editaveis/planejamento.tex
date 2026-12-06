@@ -1,109 +1,165 @@
 \chapter{Planejamento da Mineração de Repositórios}
 \label{cap:planejamento-tcc2}
 
-Este capítulo planeja a segunda etapa do trabalho: a aplicação do teste de mutação às suítes de testes de aplicações web de código aberto. O planejamento da mineração de repositórios segue as etapas de planejamento, execução e análise propostas por \citeonline{vidoni2022} e adota como referência as orientações de \citeonline{acmsigsoft}. Ele também usa as decisões que a REL (Capítulo~\ref{cap:revisao-literatura}) deixou para esta proposta. Os critérios de seleção dos projetos e as atividades da segunda etapa já constam nas Seções~\ref{sec:metodologia} e~\ref{sec:secao17}.
-
+% Observação 01 do orientador.
 \todo[inline, color=pink]{Eu substituí o termo RSL por REL, em todo o capítulo. Lembrem-se: vocês não fizeram a revisão sistemática da literatura.}
-
-A mineração de repositórios é adequada ao estudo porque o código-fonte e os testes existentes em cada aplicação podem ser obtidos em uma mesma revisão, preservando a correspondência entre a implementação e a suíte que a acompanha. O GitHub também fornece evidências para verificar a origem e a atividade dos projetos. A partir dos artefatos obtidos, a execução automatizada dos testes de mutação produz os registros que serão analisados quantitativamente. Assim, os repositórios fornecem os artefatos de entrada, e a execução fornece os resultados sobre a capacidade de detecção dos testes avaliados \cite{acmsigsoft,vidoni2022}.
-
-
+% Observação 02 do orientador.
+\todo[inline, color=pink]{Escrever um parágrafo com a Justificativa do por que o método MR é adequado para a observação do problema da pesquisa de vocês.}
+% Observação 03 do orientador.
 \todo[inline, color=pink]{Assim como eu já havia feito nas correções do cap.  1 e 2, eu utilizei a tradução da mutation score como escore de mutação, em função do estrangeirismo. Nas correções dos caps. 1 e 2 eu utilizei indicador de mutação. Por favor, acertem isso nos caps anteriores, para manter a consistência.}
+% Ajustes 01 a 03. Mantivemos REL e adotamos indicador de mutação, conforme o cronograma. A uniformização nos capítulos anteriores fica fora deste arquivo.
+Este capítulo apresenta o planejamento da segunda etapa da monografia, conforme o cronograma da Figura~\ref{fig:cronograma-etapa2}. O estudo parte de aplicações web de código aberto e examina a capacidade de suas suítes automatizadas de detectar alterações introduzidas no código Python. O planejamento segue as etapas propostas por \citeonline{vidoni2022}, considera as orientações de \citeonline{acmsigsoft} e utiliza os resultados da REL (Capítulo~\ref{cap:revisao-literatura}).
 
+A mineração de repositórios é adequada ao problema porque permite obter o código da aplicação e os testes mantidos pelo projeto em uma mesma revisão. Isso dá acesso a suítes já utilizadas em projetos reais e permite vincular os resultados à versão avaliada. A extração dos artefatos dos repositórios fornece a entrada do estudo. A execução automatizada dos testes de mutação produz os dados que serão analisados quantitativamente \cite{acmsigsoft,vidoni2022}.
 
+\section{Visão Geral da Solução}
+\label{sec:visao-geral-solucao}
 
+Na segunda etapa, serão selecionadas seis aplicações, preparados os respectivos ambientes e verificada a execução dos testes sobre o código original. Em seguida, serão gerados e executados mutantes de primeira ordem. Por fim, os dados serão consolidados, os sobreviventes serão examinados e os resultados serão discutidos à luz da REL. O estudo executará testes já existentes nos projetos. Os pilotos realizados na primeira etapa permitem avaliar a viabilidade desse procedimento nos recortes documentados.
+
+\subsection{Objetivo, Questões e Métricas}
+\label{subsec:gqm-msr}
+
+% Observação 04 do orientador.
 \todo[inline, color=pink]{Faltou a subseção com o GQM do estudo de mineração de repositórios, as questões específicas derivadas da principal com as respectivas métricas, além da explicação de que responder às questões específicas permitirá responder à questão geral. Verifiquem essa estrutura naqueles tccs que enviei a vocês no início do semestre.}
-
+% Observação 05 do orientador.
 \todo[inline, color=pink]{Ainda nessa nova subseção do gqm, expliquem melhor as medidas. Elas não estão definidas por completo: medida, fórmula, fonte do dado, questão que responde e justificativa.
 Pontos a serem tratados:
  (1) a fórmula do escore de mutação com todos os termos, pois o texto usa $E = 0$ sem redefinir $E$, e os estados (mortos, sobreviventes, tempo limite, inválidos) que entram no numerador e no denominador, conforme o tratamento do MutPy; 
  (2) as variantes do escore (bruto, ajustado pela equivalência, por operador e por módulo) e a regra de agregação por projeto quando as taxas de amostragem diferem; 
  (3) as medidas secundárias (cobertura de linhas e de ramos com a ferramenta usada, tempo de execução e concordância entre avaliadores);}
-
- \todo[inline, color=pink]{Ainda na subseção do GQM, depois de definir as medidas, tratem a validade delas em um parágrafo final:
+% Observação 06 do orientador.
+\todo[inline, color=pink]{Ainda na subseção do GQM, depois de definir as medidas, tratem a validade delas em um parágrafo final:
  (1) citem evidência específica que a validade para Python e aplicações web também é demonstrada ou declarem que não está demonstrado e tratem como limitação, já que vocês de citam \citeonline{just2014} que é em Java. 
  (2) declarem e justifiquem os desvios em relação à medida validada, que alteram o significado do escore: o subconjunto de operadores, as aproximações COI e SDL no lugar de UOI e SBR, o filtro \texttt{--coverage} e a amostragem de mutantes; 
  (3) reconhecer que a eficácia da suíte é multidimensional e que a cobertura complementa o escore, sem substituí-lo, relacionando com \citeonline{inozemtseva2014}. As consequências desses limites devem ser tratadas nas ameaças à validade de construto, apenas com referência cruzada, sem repetir o argumento.}
+% Ajustes 04 a 06. GQM, fórmulas, fontes, estimativa estratificada e validade das medidas após a adoção do Cosmic Ray.
+A abordagem \textit{Goal, Question, Metric} (GQM) vincula o objetivo do estudo às questões específicas e às medidas usadas para respondê-las.\footnote{Basili, Caldiera e Rombach. \textit{Goal Question Metric Approach}. Encyclopedia of Software Engineering, 1994, p.~528--532. \url{https://www.cs.umd.edu/~basili/publications/technical/T89.pdf}.}
 
-
-
-\todo[inline, color=pink]{Faltou uma subseção com os principais trabalhos relacionados ao de vocês.}
-
-
-
-\section{Visão Geral da Solução}
-\label{sec:visao-geral-solucao}
-
-A solução avaliará a eficácia da suíte de testes de cada aplicação pela sua capacidade de detectar mutantes. A REL mostrou que o teste de mutação é a abordagem mais usada para esse fim. Por isso, a solução aplicará os mutantes ao código-fonte Python das aplicações e executará a suíte que o projeto já possui, sem criar novos testes (Seção~\ref{subsec:processo-aplicacao}).
-
-Essa escolha delimitará o que o resultado permite afirmar. Conforme a Seção~\ref{subsec:testes-web}, o escore de mutação informa a capacidade da suíte de detectar alterações nos artefatos que foram mutados \cite{li2014webtesting}. Aqui, esses artefatos serão a lógica do código Python, e não a interface ou a navegação da aplicação. A solução tem quatro passos:
+\textbf{Objetivo.} Analisar as suítes automatizadas de aplicações web de código aberto em Python, com a finalidade de avaliar sua eficácia na detecção de alterações artificiais, do ponto de vista de quem avalia e mantém essas suítes. A questão geral é como avaliar a eficácia de uma suíte de testes automatizados na detecção de defeitos de aplicações web por meio de testes de mutação.
 
 \begin{enumerate}
-    \item Selecionar as aplicações web de código aberto (Seção~\ref{sec:selecao-preparacao}) e preparar as revisões, os ambientes e os testes a executar (Seção~\ref{sec:aquisicao_dados});
-    \item Medir a linha de base, executando os testes incluídos no estudo sobre o código original e registrando a cobertura e o tempo de execução (Seção~\ref{sec:execucao-mutantes});
-    \item Gerar e executar os mutantes com uma ferramenta de mutação para Python, com o custo controlado (Seção~\ref{sec:execucao-mutantes});
-    \item Classificar os mutantes sobreviventes e analisar o escore de mutação e os fatores de sobrevivência (Seção~\ref{sec:analise-validade}).
+    \item \textbf{Q1.} Que proporção dos mutantes é detectada e como ela varia entre projetos, famílias de operadores e módulos? Serão usados os números de mutantes por estado e o indicador de mutação bruto e ajustado.
+    \item \textbf{Q2.} Qual é o alcance dos testes nos módulos avaliados e como a cobertura se relaciona com o indicador de mutação? Serão usadas as coberturas de linhas e de ramos, confrontadas de forma descritiva com os resultados da Q1.
+    \item \textbf{Q3.} Que fatores são identificados entre os mutantes sobreviventes examinados? Serão usadas as frequências das categorias de anotação e a concordância entre avaliadores.
+    \item \textbf{Q4.} Qual é o custo de executar o procedimento no recorte avaliado? Serão usados os tempos da linha de base, da sessão de mutação e por mutante, além da frequência de execuções com tempo limite.
 \end{enumerate}
+
+A Q1 mede a detecção de alterações artificiais. A Q2 caracteriza o alcance dos testes, a Q3 investiga por que certas alterações sobreviveram e a Q4 informa o esforço para realizar a avaliação. Em conjunto, essas respostas permitem descrever como a eficácia foi avaliada e em que condições os resultados se aplicam.
+
+\paragraph{Indicador de mutação (Q1).}
+Em cada recorte, sejam $M$ os mutantes mortos, $S$ os sobreviventes, $T$ aqueles cuja execução atingiu o tempo limite, $I$ os inválidos ou inconclusivos por falha de execução e $E$ os sobreviventes confirmados como equivalentes. A unidade de contagem é o mutante. Os estados são obtidos da sessão do Cosmic Ray e tratados conforme a Seção~\ref{sec:dados_coletados}. As medidas são
+\[
+    IM_{\mathrm{bruto}} = 100\,\frac{M}{M+S},
+    \qquad
+    IM_{\mathrm{ajustado}} = 100\,\frac{M}{M+S-E}.
+\]
+$T$ e $I$ são reportados à parte, uma vez que esses resultados não estabelecem detecção ou sobrevivência. Mutantes filtrados, não sorteados ou pendentes ficam fora das duas expressões. Um denominador igual a zero torna o indicador indefinido. O indicador ajustado será calculado no recorte em que todos os sobreviventes tiverem sido revisados. Ele desconta apenas os equivalentes confirmados, e os casos indeterminados serão reportados. Quando apenas uma amostra de sobreviventes for anotada, serão reportadas as proporções por categoria na amostra conforme a Q3.
+
+As fórmulas serão aplicadas por projeto, família de operadores e módulo. Em recortes com taxas de amostragem diferentes, a agregação de projeto usará estratos $h$ definidos pela combinação de módulo e família. A partir do inventário do Cosmic Ray, $N_h$ é o total de candidatos do estrato e $n_h$ é o número sorteado. As contagens serão ponderadas por $w_h=N_h/n_h$, para estratos com $n_h>0$. O indicador bruto do projeto será estimado por
+\[
+    \widehat{IM}_{\mathrm{bruto}}
+    =100\,\frac{\sum_h w_h M_h}{\sum_h w_h(M_h+S_h)} .
+\]
+No ajuste por equivalência, o termo $E_h$ será subtraído no denominador com o mesmo peso, sob a condição de revisão integral dos sobreviventes observados. Em censos, $w_h=1$. A estimativa pressupõe que a execução dos casos sorteados tenha sido encerrada e que os estratos do recorte tenham sido representados. O resultado será apresentado com as cotas e as contagens de cada estrato, sem atribuir a todo o projeto o desempenho de módulos fora do recorte.
+
+\paragraph{Cobertura (Q2).}
+O Coverage.py será executado sobre o código original, com medição de ramos habilitada e o mesmo conjunto de testes empregado para a mutação. Do relatório JSON, serão extraídos, para os módulos-alvo, os totais de linhas executáveis e cobertas e de saídas de ramos possíveis e exercitadas. A cobertura de linhas será $100\,L_c/L_e$ e a de ramos, $100\,R_c/R_p$, em que $L_c$ e $L_e$ são as linhas cobertas e executáveis e $R_c$ e $R_p$ são as saídas exercitadas e possíveis. Medidas com denominador nulo serão indicadas como não aplicáveis. As coberturas contextualizam a exposição dos testes aos módulos avaliados.\footnote{Documentação do Coverage.py sobre cobertura de ramos em \url{https://coverage.readthedocs.io/en/latest/branch.html}.}
+
+\paragraph{Categorias de sobrevivência e concordância (Q3).}
+A frequência relativa de cada categoria $c$ será $100\,a_c/a$, em que $a_c$ é o número de sobreviventes anotados na categoria e $a$ é o total anotado no grupo informado, incluindo indeterminados. As fichas de anotação são a fonte das contagens. Em amostra estratificada, serão reportados o tamanho dos estratos e as proporções dentro de cada estrato. Para a concordância inicial, serão informados a concordância percentual $100\,p_o$ e o coeficiente $\kappa=(p_o-p_e)/(1-p_e)$, em que $p_o$ é a proporção de concordância observada e $p_e$ é a concordância esperada pelas proporções marginais das categorias. Quando $p_e=1$, $\kappa$ será reportado como indefinido. A concordância caracteriza a consistência das decisões independentes, conforme a Seção~\ref{subsec:classificacao-sobreviventes}.
+
+\paragraph{Tempo e tempos limite (Q4).}
+Cada duração será a diferença entre o instante de término e o de início, em segundos, medidos no ambiente de execução. Serão registradas a mediana das execuções válidas da linha de base, a duração total da sessão e, quando houver registro por mutante, a mediana das durações individuais. Os dados virão dos logs de execução e dos registros da sessão. A proporção de tempos limite será $100\,T/(M+S+T+I)$, com denominador não nulo, e indicará a incidência desse resultado entre os casos processados. O tempo da sessão inclui o custo operacional da execução.
+
+\paragraph{Validade das medidas.}
+\citeonline{just2014} encontraram associação entre detecção de mutantes e detecção de defeitos reais em projetos Java. A equivalência dessa relação para as aplicações web em Python, com os operadores e o recorte deste estudo, não foi demonstrada. O indicador mede a detecção das alterações artificiais produzidas pelas cinco famílias configuradas no Cosmic Ray. O UOI será restrito à inserção de \texttt{not} e o SBR à remoção de corpos de cláusulas reconhecidos pelo operador local. COI e SDL, discutidos para o MutPy, ficaram fora do protocolo definitivo. A linha de base instrumentada fornecerá cobertura. O estudo não usará o filtro \verb|--coverage| do MutPy. Assim, as alterações em código não coberto continuam elegíveis e suas possíveis sobrevivências são consideradas na interpretação. A amostragem, quando necessária, produzirá uma estimativa para o quadro definido. A eficácia da suíte envolve alcance e capacidade de detectar alterações. A cobertura complementa o indicador de mutação ao descrever o alcance dos testes, em consonância com \citeonline{inozemtseva2014}. As consequências são discutidas na Seção~\ref{subsec:ameacas-validade}.
+
+\subsection{Trabalhos Relacionados}
+\label{subsec:trabalhos-relacionados-msr}
+
+% Observação 07 do orientador.
+\todo[inline, color=pink]{Faltou uma subseção com os principais trabalhos relacionados ao de vocês.}
+% Ajuste 07. Estudos mais próximos quanto ao domínio web, à medida e à ferramenta Python.
+\citeonline{yandrapally2021} aplicaram mutação para avaliar testes de ponta a ponta de aplicações web. O estudo aproxima-se deste trabalho pelo domínio e pela avaliação de suítes existentes. Aqui, a intervenção incidirá nos módulos Python selecionados e a análise será delimitada pelos testes executados sobre esses módulos.
+
+\citeonline{just2014} investigaram a relação entre detecção de mutantes e de defeitos reais em projetos Java. \citeonline{inozemtseva2014} examinaram a relação entre cobertura e eficácia considerando também o tamanho das suítes. Esses estudos motivam a interpretação conjunta das duas medidas. No ecossistema Python, \citeonline{guerino2024} compararam ferramentas de mutação. A escolha operacional do Cosmic Ray neste trabalho considera a possibilidade de configurar a execução, preservar a sessão e estender operadores, com a viabilidade verificada de forma preliminar no piloto.
 
 \section{Unidade de Análise e Unidade de Observação}
 \label{sec:unidade-analise}
 
-A unidade de análise planejada é a \textbf{suíte de testes avaliada} de cada uma das seis aplicações. Entende-se por suíte avaliada o conjunto de testes efetivamente executado sobre os módulos-alvo do projeto. A Seção~\ref{sec:aquisicao_dados} estabelece como identificar a revisão correspondente antes da execução definitiva. Quando apenas parte da suíte for executada, as conclusões ficam restritas ao conjunto de testes e módulos avaliado. A unidade de observação é cada \textbf{mutante}, identificado no registro da execução por seu projeto, módulo e operador, entre outros campos descritos na Tabela~\ref{quad:dados-coletados}. Para a classificação manual, a unidade de anotação é cada mutante sobrevivente incluído na revisão. Como mutantes do mesmo módulo ou projeto podem compartilhar código e testes, o número de mutantes observados não amplia o número de unidades de análise.
+% Observação 08 do orientador.
+\todo[inline, color=pink]{Criei essa subseção para a unidade de análise. Ela ficou subtratada na seção de seleção dos projetos. Confiram cuidadosamente no restante do texto se: a) a unidade de análise e a unidade de observação não ficou com definição duplicada, b) a definição/vocabulário de cada uma está clara e consistente. Ex: "aplicação", "projeto" e "suíte" de testes" são termos que aparecem em vários lugares; c) se as referências cruzadas estão corretas.}
+% Observação 09 do orientador.
+\todo[inline, color=pink]{Isso se fez neceário para distinguir unidade de análise de unidade de observação.
+A) Unidade de análise: aquilo sobre o que as conclusões falam. Para a pergunta de vocês, é a suíte de testes avaliada de cada aplicação (n = 6)
+B) unidade de observação: aquilo que é medido. Para a QP de vocês, são os mutantes gerados e classificados (n = 1.000+).
+}
+% Observação 10 do orientador.
+\todo[inline, color=pink]{O parágrafo afirma que o commit é fixo e que a suíte avaliada é um recorte. Isso precisa ficar coerente com a Seção "Decisões em Aberto" e com o registro de reprodutibilidade, que hoje o está pendente. Fica incoerente afirmar "commit fixo" na definição e deixar o registro como pendência sem prazo.}
+% Ajustes 08 a 10. Unidades únicas e revisão definitiva fixada na etapa prevista no cronograma.
+A \textbf{unidade de análise} é a suíte de testes avaliada de cada aplicação, entendida como o conjunto de testes efetivamente executado sobre o recorte de módulos do projeto. Estão previstas seis unidades de análise na segunda etapa. A revisão de cada projeto será fixada antes da execução definitiva e registrada conforme a Seção~\ref{sec:aquisicao_dados}. Quando a suíte for avaliada parcialmente, as conclusões serão limitadas ao recorte correspondente. A \textbf{unidade de observação} é cada mutante, com operador, módulo e resultado registrados. A unidade de anotação manual é cada sobrevivente examinado. Mutantes de um mesmo módulo ou projeto compartilham código e testes, de modo que o total de mutantes não amplia o número de unidades de análise.
 
 \section{Seleção dos Projetos}
 \label{sec:selecao-preparacao}
 
-O GitHub foi escolhido por disponibilizar, em uma mesma plataforma, os repositórios Git dos quais se obtêm o código e os testes, além de registros públicos de manutenção e contribuição. Esses recursos permitem verificar a origem do código e reunir evidências datadas sobre os candidatos. Projetos pessoais, repositórios inativos e cópias do mesmo projeto exigem triagem, pois a disponibilidade pública por si só é insuficiente para estabelecer a adequação ao estudo \cite{vidoni2022}.\footnote{Kalliamvakou et al. \textit{The Promises and Perils of Mining GitHub}. MSR, 2014, p.~92--101. DOI: \url{https://doi.org/10.1145/2597073.2597074}.}
-
-[ATENÇAO] A busca inicial foi manual no GitHub. Foram selecionados intencionalmente seis projetos, listados na Tabela~\ref{tab:projetos-selecionados}, buscando variar o tamanho e o domínio das aplicações. O número de projetos delimita o esforço de preparar os ambientes, executar as suítes e analisar os resultados de mutação. A diversidade de tamanho e de domínio amplia os contextos observados dentro da amostra \cite{ashong2025b}. A lista completa e a ordem dos candidatos iniciais ainda precisam ser recuperadas para documentar como se chegou aos seis projetos.
-
-\subsection{Critérios e regras de verificação}
-\label{subsec:criterios-repositorios}
-
-A lista a seguir reúne os critérios que serão usados para verificar a elegibilidade dos projetos já selecionados. Em cada item, a regra indica a evidência necessária e a condição de exclusão correspondente.
-
-\begin{enumerate}
-    \item \textbf{Origem e licença.} Incluir repositórios públicos com licença de código aberto identificada no arquivo de licença da revisão consultada. Conferir a origem e manter um repositório por projeto. Excluir cópias, \textit{forks} e duplicatas do projeto original.
-    \item \textbf{Aplicação web em Python.} Incluir projetos que ofereçam funcionalidades de aplicação por interface web ou API HTTP e implementem em Python a lógica que será avaliada. Confirmar no README, na configuração de execução e no código de entrada da aplicação. Excluir bibliotecas, frameworks, exemplos isolados e projetos cujo código-alvo seja escrito em outra linguagem. O recorte delimita o contexto e torna comparável a aplicação da ferramenta de mutação aos alvos.
-    \item \textbf{Suíte de testes automatizados.} Confirmar arquivos de teste versionados e um executor capaz de coletar pelo menos um teste do recorte avaliado. O mínimo comprova a existência de testes executáveis, e os totais registrados na linha de base caracterizam a extensão da suíte. Excluir projetos sem testes automatizados aplicáveis ao recorte. O critério preserva o objeto avaliado pelo estudo \cite{just2014}.
-    \item \textbf{Tamanho.} Verificar se o projeto tem de 100 a 100.000 linhas de código Python da aplicação, inclusive. Para a conferência, aplicar o \texttt{cloc} aos arquivos Python versionados nos diretórios da aplicação, no SHA de referência, excluindo linhas em branco, comentários, testes, \textit{fixtures}, migrações e código gerado. Registrar a versão do contador, os caminhos incluídos e as exclusões. Excluir projetos fora do intervalo. O limite superior ajuda a conter o custo da execução, enquanto a faixa permite reunir aplicações de tamanhos variados.
-    \item \textbf{Atividade da comunidade.} Verificar pelo menos um evento humano documentado, como um commit, uma \textit{issue} ou um \textit{pull request}, nos 12 meses anteriores à data de corte comum. Registrar essa data e o tipo, a data e o link do evento. Excluir projetos sem evidência no intervalo. Esse critério delimita a amostra a projetos com sinais recentes de manutenção ou participação.
-    \item \textbf{Viabilidade da execução.} Confirmar, no ambiente registrado, que os testes do recorte passam sobre o código original e que a ferramenta consegue gerar e executar ao menos um mutante em um módulo-alvo. Excluir da execução final os projetos cuja inviabilidade seja confirmada após a preparação e registrar a causa. Casos ainda sem evidência permanecem pendentes de verificação. Esse requisito permite atribuir falhas observadas ao código mutado em condições controladas \cite{ammann2016}.
-\end{enumerate}
-
+% Observação 11 do orientador.
+\todo[inline, color=pink]{Justificar a escolha do GitHub como fonte de dados, com base em referências. Ele é só nomeado. Abordem os riscos da plataforma (forks, projetos pessoais, inativos (como o próprio MutPy)).}
+% Observação 12 do orientador.
 \todo[inline, color=pink]{Os critérios são justificados por analogia com outros artigos. Não há conexão direta com o problema em questão. Por que esses foram selecionados e não outros? Quantos candidatos, quantos descartados e por qual(is) critério(s)?. Qual foi a busca usada e a regra para chegar nestes seis projetos especificamente?}
-
-
-Ao avaliar se mutantes substituem faltas reais, os autores selecionaram programas de código aberto que possuíam suítes de testes abrangentes escritas pelos desenvolvedores, além de controle de versão e rastreamento de defeitos \cite{just2014}. Eles também descartaram o repositório SIR por reunir programas pequenos, com mediana de 120 linhas de código, e sem suítes de testes abrangentes, o que sustenta a exigência de um tamanho mínimo para os projetos \cite{just2014}.
-
-Os critérios de ser uma aplicação web e de ter interesse da comunidade seguem \citeonline{yandrapally2021}. Para analisar defeitos de aplicações web, os autores coletaram relatos de dez aplicações de código aberto populares, com no mínimo 1000 downloads no SourceForge ou mais de 100 estrelas no GitHub, e avaliaram o framework MAEWU em seis aplicações web de código aberto, cada uma com uma suíte de testes de interface escrita manualmente \cite{yandrapally2021}. O número de seis projetos é compatível com o de \citeonline{alenezi2016}, que avaliaram a eficácia de suítes de testes em seis aplicações de código aberto \cite{alenezi2016}.
-
+% Observação 13 do orientador.
 \todo[inline, color=pink]{O capítulo justifica os critérios com base em outros artigos, mas não mostra que eles foram validados, que é o que o método MR exige. Justificar não é validar: é preciso mostrar que, uma vez aplicados, esses  critérios selecionam o que pretendiam e que duas pessoas chegariam à mesma decisão.
 Sugestão para tratar este ponto:
 (1) operacionalizem cada critério com uma regra verificável, definindo o que significam "aplicação web", "atividade da comunidade" (commit, release ou issue, em qual janela), "suíte de testes" (limiar mínimo) e as linhas de código (o que entra na conta, medidas com ferramenta e no commit adotado);
 (2) reúnam em uma única lista todos os critérios de inclusão e exclusão, incluindo os que hoje aparecem só no texto, como descartar forks, duplicados e projetos inativos, e a verificação de execução e de compatibilidade com a ferramenta de mutação; 
 (3) descrevam como os critérios foram validados, por exemplo com a aplicação por dois avaliadores a uma amostra de candidatos, com a concordância medida e as divergências resolvidas; 
 (4) apresentem o funil de seleção, com o número de candidatos e os descartados por critério. Como a seleção já foi feita, a validação poderá ser em parte retrospectiva: relatem o que de fato foi feito e registrem como limitação, na seção de ameaças à validade, o que não puder ser validado.}
+% Ajustes 11 a 13. Fonte, busca, critérios, piloto de aplicação, composição da amostra e funil.
+O GitHub foi escolhido por disponibilizar os repositórios Git, testes versionados e registros datados de contribuição. Essas informações permitem obter os artefatos em uma revisão identificável e verificar a atividade dos projetos. A plataforma também reúne \textit{forks}, duplicatas, projetos pessoais e projetos inativos, cuja presença exige triagem \cite{vidoni2022}.\footnote{Kalliamvakou et al. \textit{The Promises and Perils of Mining GitHub}. MSR, 2014, p.~92--101. DOI: \url{https://doi.org/10.1145/2597073.2597074}.}
 
+Na primeira etapa, foram identificados manualmente os candidatos preliminares da Tabela~\ref{tab:projetos-selecionados}. A lista completa dos candidatos inicialmente considerados e os motivos das exclusões não estão integralmente documentados. A seleção definitiva está prevista para a segunda etapa, conforme a Figura~\ref{fig:cronograma-etapa2}. A meta de seis aplicações delimita o esforço de preparar ambientes, executar a mutação e revisar sobreviventes. A variação de domínios e tamanhos é desejável para abranger contextos distintos \cite{ashong2025b}.
 
-A faixa de 100 a 100.000 linhas de código tem o objetivo de reunir projetos de tamanhos variados. \citeonline{ashong2025b} escolheram os projetos de sua avaliação por seus diferentes tamanhos e domínios de aplicação, para reduzir a ameaça à generalização dos resultados.
+\subsection{Recuperação de Candidatos e Critérios de Seleção}
+\label{subsec:criterios-repositorios}
 
-O procedimento de seleção seguiu as etapas abaixo. A busca, a triagem e a verificação de execução (itens 1 a 3) já foram realizadas nos seis projetos. Resta consolidar o registro de reprodutibilidade (item 4).
+Na segunda etapa, os candidatos serão recuperados pela busca de repositórios do GitHub. A estratégia proposta será usar a consulta-base abaixo, acrescentando uma das cinco expressões de busca por consulta.
+{\small
+\begin{verbatim}
+Base: is:public archived:false language:Python
+Expressões:
+    topic:django
+    topic:flask
+    topic:fastapi
+    "web application" in:description,readme
+    "web app" in:description,readme
+\end{verbatim}
+} \par O protocolo inicial prevê examinar até 30 resultados por consulta, na ordem de relevância retornada, e reunir esses resultados aos candidatos preliminares, com a origem de cada candidato registrada. A janela de atividade será aplicada na triagem, pois um projeto pode ter atividade em \textit{issues} ou \textit{pull requests} sem novos envios de código. Serão guardados as consultas, a data de corte, a ordem, o limite, as páginas examinadas e as respostas obtidas. Os tópicos auxiliam a recuperação, pois sua ausência pode ocorrer mesmo em projetos que usam o framework.\footnote{Documentação de busca de repositórios em \url{https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories}.}
 
+A triagem adotará as seguintes regras de inclusão, com exclusão quando o descumprimento for confirmado e registro de pendência quando a evidência for insuficiente:
 \begin{enumerate}
-    \item Busca de aplicações web em Python no GitHub, buscando variar o tamanho e o domínio dos projetos;
-    \item Triagem pelos cinco critérios, descartando \textit{forks} e repositórios duplicados ou derivados, projetos inativos e projetos com informações incompletas, que distorcem a amostra \cite{vidoni2022};
-    \item Verificação de execução: o projeto só entra na amostra se suas dependências forem instaladas e se a suíte passar no ambiente preparado, pois os mutantes só podem ser avaliados contra um programa original que os testes aprovam \cite{ammann2016};
-    \item Registro da URL, do \textit{commit} analisado, da data de coleta e das versões das dependências, para que a análise possa ser reproduzida \cite{vidoni2022}.
+    \item \textbf{Origem.} Repositório público do projeto original e com licença de código aberto identificada na revisão consultada. \textit{Forks}, cópias e registros duplicados da mesma aplicação serão removidos. Projetos pessoais serão avaliados pelas mesmas regras aplicadas aos demais candidatos.
+    \item \textbf{Aplicação web desenvolvida em Python.} O software deve oferecer funcionalidade de aplicação por interface web ou API HTTP, com lógica em Python apta a integrar o recorte avaliado. Serão inspecionados README, dependências e ponto de entrada. Bibliotecas, frameworks e exemplos isolados não se enquadram no objeto do estudo.
+    \item \textbf{Testes automatizados.} Deve haver testes versionados, um executor identificável e pelo menos um teste aplicável aos alvos de mutação. A contagem efetiva e o comando serão registrados no ambiente preparado. Esse limiar operacional verifica a existência de testes para avaliar \cite{just2014}.
+    \item \textbf{Tamanho.} Entre 100 e 100.000 linhas físicas de código Python da aplicação, inclusive. No SHA registrado, será usada a coluna \texttt{code} do \texttt{cloc} sobre arquivos Python versionados nos diretórios da aplicação. A lista excluirá testes, \textit{fixtures}, migrações e código gerado. A ferramenta desconta linhas em branco e comentários. A versão do contador, o SHA, a lista de arquivos e o relatório serão preservados. O limite inferior evita aplicações de porte muito reduzido e o superior ajuda a controlar o esforço de mutação.
+    \item \textbf{Atividade.} Pelo menos um commit, \textit{pull request} ou \textit{issue} de autoria humana nos 12 meses anteriores à data de corte comum. Tipo, data e URL ou SHA serão registrados. Esse critério delimita a análise a aplicações com sinais recentes de manutenção ou contribuição.
+    \item \textbf{Viabilidade.} No ambiente e na revisão registrados, a linha de base do recorte deve passar, e o Cosmic Ray deve conseguir gerar e executar pelo menos um mutante do código-alvo. A verificação assegura a existência de um recorte comparável entre o código original e o mutado \cite{ammann2016}. Impedimentos técnicos serão documentados.
 \end{enumerate}
 
+Se houver mais de seis elegíveis, a regra proposta é priorizar, a cada inclusão, um domínio ainda não representado, depois um framework ainda não representado e, por fim, um intervalo de tamanho ainda não representado. Os intervalos propostos são 100 a 9.999, 10.000 a 29.999 e 30.000 a 100.000 linhas. Empates serão resolvidos pela ordem alfabética de proprietário e nome. Domínio e framework serão registrados com a evidência usada para classificá-los. Se houver menos de seis elegíveis, serão examinadas as páginas seguintes das mesmas consultas e registradas as ampliações. A distribuição resultante será descrita como uma seleção intencional.
+
+\subsection{Validação dos Critérios e Registro do Funil}
+\label{subsec:validacao-criterios-repositorios}
+
+As buscas exploratórias por Django, Flask e FastAPI recuperaram aplicações, como Paperless-ngx e Apache Superset, além de frameworks e material didático. O próprio Django e um curso introdutório de Python ilustram casos que seriam excluídos pelo critério de aplicação web. A conferência dos seis candidatos preliminares mostrou que apenas Healthchecks e wger têm um dos três tópicos exatos. No SearXNG, a consulta direta à árvore do commit do piloto localizou arquivos de testes e de integração contínua, e uma contagem com \texttt{cloc} 2.08 registrou 30.996 linhas de código Python no diretório \path{searx/}, segundo as exclusões aplicadas na medição. Esses resultados verificaram partes da recuperação e da coleta de evidências. A aplicação independente e a consolidação do funil permanecem previstas para a seleção definitiva.
+
+Antes de fechar a amostra do TCC 2, os dois autores aplicarão independentemente a ficha de triagem aos seis candidatos preliminares e a uma amostra de candidatos adicionais, incluindo casos com exclusões previsíveis. A ficha registrará a decisão e a evidência por critério. Depois dos julgamentos iniciais, os autores compararão as decisões, registrarão a concordância percentual, discutirão divergências e reaplicarão qualquer regra alterada aos candidatos já avaliados. O funil definitivo informará resultados recuperados, duplicatas, projetos avaliados, pendências, exclusões com seus motivos e inclusões. Um projeto poderá ter mais de um motivo documentado de exclusão. Seu total no funil será contado uma vez. A busca complementar e a triagem definitiva serão identificadas pela data e pelo protocolo utilizados em cada etapa.
 
 \section{Aquisição dos Dados}
 \label{sec:aquisicao_dados}
 
+% Observação 14 do orientador.
 \todo[inline, color=pink]{O capítulo registra a URL, o commit e a data, mas o próprio texto diz que o registro de reprodutibilidade "resta consolidar", e falta descrever como o código e os dados foram obtidos e preparados. Por isso, criei esta subseção.}
-
-
+% Observação 15 do orientador.
 \todo[inline, color=pink]{
 Pontos a serem tratados:
 (1) a obtenção do código, com o procedimento real (por exemplo, git clone manual), sem sugerir uso de API ou de ferramenta de mineração que não foi usada; 
@@ -111,16 +167,55 @@ Pontos a serem tratados:
 (3) o ambiente de execução, com sistema operacional, versão do Python, forma de instalar as dependências, executor de testes, serviços externos exigidos e o comando exato que roda a suíte; 
 (4) a verificação da linha de base, com o registro de que a suíte passa nesse ambiente, o número de testes e o tratamento de testes instáveis. Vejam se dá tempo de fazer isso. Caso não dê, registrem como limitação e descrevam o que foi feito para reduzir a ameaça à validade; 
 (5) o armazenamento dos dados derivados, com a versão da ferramenta de mutação e o local e o formato dos relatórios brutos. Sugiro uma tabela por projeto com URL, SHA, data, versão do Python, gerenciamento de dependências, executor de testes, serviços necessários, comando de execução e resultado da linha de base, além de um fluxo curto de passos. Evitem repetir aqui os critérios de seleção e confirmem que o commit analisado é o mesmo que foi registrado. Se possível, disponibilizem os scripts de aquisição como material suplementar.}
+% Ajustes 14 e 15. Aquisição do código, fixação do SHA, ambiente, linha de base e artefatos.
+O roteiro do piloto do SearXNG documenta a clonagem com \verb|git clone|. A revisão é obtida com \verb|git switch --detach| e o SHA correspondente. Na segunda etapa, o código será obtido em clones locais dos repositórios elegíveis. A consulta à API será usada, quando aplicável, para recuperar candidatos ou evidências de triagem. Para cada aplicação, a revisão definitiva será o commit da branch padrão identificado na preparação da execução final e que passar nas verificações de elegibilidade e linha de base. Caso seja necessário usar outra revisão, a razão e a evidência de compatibilidade serão registradas. O SHA completo, a data do commit e a data de aquisição serão armazenados. O SHA registrado será confrontado com a saída de \verb|git rev-parse HEAD| antes da linha de base e da sessão de mutação. Alterações locais necessárias serão registradas com as configurações.
 
+A Tabela~\ref{tab:registro-aquisicao} resume os registros disponíveis nesta etapa. O registro definitivo por projeto conterá URL, SHA, datas, sistema operacional, versão do Python, procedimento de instalação e versões das dependências, executor, serviços, variáveis de ambiente, comando de teste, número de testes coletados e resultado da linha de base. O fluxo será clonar e fixar a revisão, preparar o ambiente, executar a linha de base e guardar os artefatos. O tratamento de instabilidade é definido na Seção~\ref{sec:dados_coletados}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Registro disponível dos pilotos e situação dos candidatos}
+    \label{tab:registro-aquisicao}
+    \begin{tabular}{@{}lp{0.72\textwidth}@{}}
+        \toprule
+        \textbf{Projeto} & \textbf{Registro de preparação e execução} \\
+        \midrule
+        SearXNG & Roteiro com WSL/Linux, Python 3.14.10, ambiente virtual e dependências via \texttt{uv}, incluindo \texttt{requirements.txt}. Executor \texttt{pytest}. O roteiro do recorte não exige inicialização de serviço externo. SHA de referência \path{44427d4a87d6d3d78170cc57b713df1766f08cba}. Datas, confirmação do SHA executado e contagem da linha de base a consolidar com os logs. \\
+        linkding & Piloto exploratório do analisador de consultas, com \texttt{pytest} e configuração do Cosmic Ray. SHA, datas, dependências, ambiente, serviços e resultado completo da linha de base a consolidar. \\
+        Healthchecks & Registro definitivo de revisão, ambiente e linha de base previsto para a segunda etapa. \\
+        Mealie & Registro definitivo de revisão, ambiente e linha de base previsto para a segunda etapa. \\
+        changedetection.io & Registro definitivo de revisão, ambiente e linha de base previsto para a segunda etapa. \\
+        wger & Registro definitivo de revisão, ambiente e linha de base previsto para a segunda etapa. \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: Autor (2026).}
+\end{table}
+
+O piloto do SearXNG usou o módulo \path{searx/query.py} e a configuração de testes abaixo. O piloto do linkding usou os testes do analisador de consultas. Os comandos documentam recortes de teste. Os logs correspondentes fornecerão a evidência de aprovação e o número de testes sempre que disponíveis.
+
+{\small
+\begin{verbatim}
+SearXNG:
+export SEARXNG_DISABLE_ETC_SETTINGS=1
+python -m pytest -q -x tests/unit/test_query.py
+
+linkding:
+.venv/bin/python -m pytest -q -x \
+  bookmarks/tests/test_search_query_parser.py
+\end{verbatim}
+}
+
+O pacote do piloto do SearXNG fixa Cosmic Ray 8.9.0 e contém configuração TOML, scripts e um relatório HTML. O roteiro gera a sessão em \path{.cosmic-ray/query.sqlite}, da qual deriva o HTML. Para a execução definitiva, serão preservados, por projeto e SHA, a configuração da ferramenta, a sessão SQLite, a exportação estruturada, os relatórios HTML e os logs de linha de base e cobertura. Os scripts de aquisição, instalação, execução e consolidação serão reunidos como material suplementar, acompanhados de instruções.
 
 \section{Procedimento de Execução}
 \label{sec:execucao-mutantes}
 
-A execução será realizada nos seis projetos já selecionados, conforme a Seção~\ref{sec:selecao-preparacao}. A Tabela~\ref{tab:projetos-selecionados} apresenta os projetos e seus repositórios de origem.
+A Tabela~\ref{tab:projetos-selecionados} registra o conjunto preliminar identificado na primeira etapa. Na segunda, a execução definitiva será realizada com os projetos elegíveis conforme a Seção~\ref{sec:selecao-preparacao}.
 
-\begin{table}[htb]
+\begin{table}[htbp]
     \centering
-    \caption{Projetos selecionados para a execução do teste de mutação}
+    \caption{Repositórios candidatos identificados na primeira etapa}
     \label{tab:projetos-selecionados}
     \begin{tabular}{@{}ll@{}}
         \toprule
@@ -137,122 +232,136 @@ A execução será realizada nos seis projetos já selecionados, conforme a Seç
     \legend{Fonte: Autor (2026).}
 \end{table}
 
-
 \subsection{Ferramenta e Operadores}
 \label{subsec:ferramenta-operadores}
 
-A ferramenta prevista para os seis projetos é o \textit{MutPy}, uma das quatro ferramentas para Python comparadas por \citeonline{guerino2024}. O MutPy permite selecionar módulos, testes e operadores, além de registrar o resultado de cada mutante. O piloto verificará a compatibilidade da versão adotada com o Python, o executor de testes e as dependências de cada projeto. Serão gerados mutantes de primeira ordem e será empregada a mutação forte, na qual o mutante é morto quando ao menos um teste que passa no programa original falha ao executar a versão mutada \cite{ammann2016}.
-
+% Observação 16 do orientador.
 \todo[inline, color=pink]{\textbf{Compatibilidade do MutPy (risco alto):} a versão 0.6.1 declara suporte até o Python 3.7 e usa \texttt{ast.Num} e \texttt{ast.Str}. Os projetos exigem Python $\geq$3.14 (Mealie), $\geq$3.13 (linkding), $\geq$3.12 (wger), $\geq$3.11 (changedetection.io) e $\geq$3.10 (SearXNG). 
 Quando conversamos sobre o mutpy eu não sabia que o repostório estava inativo, há 7 anos. Parece que o MutPy não é compatível com Python 3.8 ou superior. Se não houver outra ferramenta de mutação para Python, vocês terão que implementar os operadores faltantes no MutPy.}
+% Ajuste 16. Cosmic Ray como ferramenta do estudo, com compatibilidade demonstrada apenas no recorte piloto e mapeamento dos operadores efetivos.
+O estudo adotará o \textit{Cosmic Ray}. A configuração piloto do SearXNG fixa a versão 8.9.0 e documenta seu uso com Python 3.14.10 no recorte avaliado. A ferramenta permite configurar o comando de testes, inicializar e retomar sessões em SQLite e estender o conjunto de operadores por meio de um provedor local. Esses recursos apoiam o registro e a revisão de resultados por mutante. A compatibilidade da configuração final será conferida por projeto na preparação do ambiente. O MutPy foi explorado na primeira etapa e teve sua adoção substituída após a avaliação de compatibilidade e integração.\footnote{Tutorial e documentação do Cosmic Ray em \url{https://cosmic-ray.readthedocs.io/en/latest/tutorials/intro/}.}
 
-
-As cinco famílias de operadores definidas para o estudo são substituição de operadores aritméticos (\textit{AOR}), substituição de conectores lógicos (\textit{LCR}), substituição de operadores relacionais (\textit{ROR}), inserção de operadores unários (\textit{UOI}) e remoção de blocos de instruções (\textit{SBR}). A escolha considera as famílias recorrentes na REL (Seção~\ref{subsec:operadores-utilizadas}) e adota como referência principal o conjunto empregado por \citeonline{petrovic2021} \footnote{Artigo publicado no ICSE 2021, DOI \url{https://doi.org/10.1109/ICSE43902.2021.00087}.} Na Seção~II, os autores descrevem os cinco operadores e explicam como escolhem qual aplicar a cada linha com base no histórico de sobrevivência e de utilidade dos mutantes. Na Seção~IV-C.2, justificam a escolha do conjunto e das regras de supressão pela necessidade de tornar a análise escalável e de manter administrável a quantidade de mutantes apresentados aos desenvolvedores.
-
-O MutPy oferece AOR, LCR e ROR com essas siglas. Para contemplar as famílias UOI e SBR sem implementar novos operadores, o piloto avaliará como aproximações o \textit{COI}, que insere negação nas condições de \texttt{if} e \texttt{while} e troca \texttt{in} por \texttt{not in}, e o \textit{SDL}, operador experimental que substitui instruções individuais por \texttt{pass}. O SDL pode remover atribuições e instruções \texttt{return}, que o SBR do estudo de referência preserva. A configuração final registrará as regras efetivamente aplicadas e os resultados usarão as siglas dos operadores executados.\footnote{Código-fonte e documentação do MutPy em \url{https://github.com/mutpy/mutpy}.}
+Serão gerados mutantes de primeira ordem. A avaliação empregará mutação forte, em que a suíte deve produzir uma falha observável após a alteração no código original \cite{ammann2016}. As famílias de operadores foram escolhidas com base na REL (Seção~\ref{subsec:operadores-utilizadas}) e em \citeonline{petrovic2021}. A implementação prevista, conforme o piloto, é:
+\begin{enumerate}
+    \item \textbf{AOR.} Substituições entre \verb|+|, \verb|-|, \verb|*|, \verb|/|, \verb|//|, \verb|%| e \verb|**|, por operadores nativos \path{ReplaceBinaryOperator_*}. A seleção é sintática. Em Python, um símbolo pode representar operações distintas conforme os operandos.
+    \item \textbf{LCR.} Troca entre \texttt{and} e \texttt{or}. São usados \path{ReplaceAndWithOr} e \path{ReplaceOrWithAnd}.
+    \item \textbf{ROR.} Substituições entre comparadores de igualdade e ordem (\verb|==|, \verb|!=|, \verb|<|, \verb|<=|, \verb|>| e \verb|>=|) pelos operadores nativos \path{ReplaceComparisonOperator_*}.
+    \item \textbf{UOI.} O operador \texttt{AddNot} insere \texttt{not} nas condições que ele reconhece.
+    \item \textbf{SBR.} Operador local \path{searxng_sbr/RemoveBlock}, que substitui por \texttt{pass} corpos de múltiplas linhas de cláusulas reconhecidas de \texttt{if}, \texttt{for}, \texttt{while}, \texttt{try} e \texttt{with}. O cabeçalho é preservado, assim como a avaliação da condição quando aplicável. Corpos de funções, classes e blocos na mesma linha ficam fora desse recorte.
+\end{enumerate}
+A versão final registrará os operadores habilitados, a versão da ferramenta e a revisão do provedor local. As regras serão conferidas em exemplos pequenos antes da execução definitiva.
 
 \subsection{Amostragem}
 \label{subsec:amostragem}
 
-
+% Observação 17 do orientador.
 \todo[inline, color=pink]{Tratem a amostragem como uma estratégia com início, meio e regra de decisão, não como medidas de custo espalhada.}
-
+% Observação 18 do orientador.
 \todo[inline, color=pink]{O que está confuso no texto atual: há quatro coisas diferentes sob a palavra "amostragem".
 - Projetos: seis, não probabilísticos. Isso é seleção (atributos 4 e 5), não entra aqui.
 - Módulos e testes: recorte por julgamento dos autores, ainda a definir.
 - Mutantes: --percentage do MutPy, com inclusão aleatória e quantidade variável entre execuções.
 - Sobreviventes a classificar: amostra estratificada por operador, descrita só na Seção 4.4.}
-
+% Observação 19 do orientador.
 \todo[inline, color=pink]{Pontos a serem tratados:
 (1) a população e o quadro amostral, tratando --coverage como definição da população e não como amostra;
 (2) a estratégia de amostragem em cada nível (módulos e testes, mutantes e sobreviventes a classificar), dizendo como a seleção é feita, qual taxa ou cota se usa. Os critérios de escolha dos módulos devem ser explícitos;
 (3) a regra de decisão, que diz o que fazer se o tempo previsto exceder o orçamento (primeiro reduzir os módulos, depois a taxa) e o que ficará definido antes da execução final;
 (4) a interpretação: o escore de uma amostra é uma estimativa do recorte avaliado, e deve-se reportar a fração amostrada. A amostragem dos sobreviventes deve ser definida nessa subseção, e a antiga Seção 4.4 apenas remeter a ela.}
+% Ajustes 17 a 19. Quadro amostral, recortes, ordem de redução do custo e seleção de sobreviventes.
+\paragraph{Módulos e testes.}
+Os módulos serão escolhidos intencionalmente antes da mutação, pela relevância funcional, existência de testes associados e viabilidade do ambiente. Para cada módulo, serão registrados os testes escolhidos, a regra de associação e a justificativa. A escolha dará prioridade à lógica da aplicação que possa ser exercitada por testes existentes. A Seção~\ref{sec:dados_coletados} define as exclusões de arquivos. Os candidatos a mutante serão enumerados nos módulos do recorte e filtrados pelas famílias habilitadas. O inventário resultante constitui o quadro amostral. A cobertura será medida em execução separada e não determinará a inclusão de candidatos no inventário.
 
+\paragraph{Amostra de mutantes.}
+Se o custo previsto couber no orçamento, serão executados todos os candidatos do recorte. Caso seja necessário amostrar, será usada seleção aleatória sem reposição por estratos de módulo e família de operador, com semente registrada e identificação dos casos sorteados. No piloto do SearXNG, a saída do script registrou 174 candidatos AOR, 14 LCR, 125 ROR, 49 SBR e 40 UOI após a filtragem, com o sorteio de cinco por família em um único módulo e semente 42. Esses totais descrevem o inventário e o sorteio do piloto. A cota da execução definitiva será fixada após a medição piloto. Para cada estrato serão registrados $N_h$, $n_h$ e a fração $n_h/N_h$, além dos casos filtrados e dos não selecionados.
+
+\paragraph{Regra de decisão.}
+O orçamento por projeto será fixado antes da execução definitiva. A projeção de custo usará o número de candidatos em cada estrato, a duração média por mutante observada no piloto e o tempo de preparação e inicialização da sessão. Se a projeção de custo o exceder, a primeira redução incidirá nos módulos de menor prioridade, preservando a justificativa do recorte. Se o custo continuar acima do orçamento, será reduzida a cota de mutantes por estrato, mantendo representação nos estratos não vazios do recorte final. Se nem esse mínimo couber, será necessário rever o recorte ou o orçamento e registrar a decisão antes de iniciar a rodada definitiva. Módulos, testes, operadores, limites de tempo, critérios de amostragem e semente serão congelados nessa etapa. A interpretação do indicador seguirá a Seção~\ref{subsec:gqm-msr}.
+
+\paragraph{Sobreviventes para anotação.}
+Se o volume permitir, todos os sobreviventes serão revisados. Caso contrário, será sorteada uma amostra sem reposição por projeto e família de operador, com orçamento de anotação definido a partir do tempo de revisão observado no piloto. As cotas serão distribuídas proporcionalmente ao tamanho dos estratos com representação mínima de um caso, quando viável. Se o orçamento não permitir cobrir todos os estratos, serão informados os estratos sem anotação e o alcance da análise. Serão registrados a semente, os totais por estrato, as cotas e os casos revisados.
 
 \subsection{Execução e Controle de Custo}
 \label{subsec:execucao-controle-custo}
 
-Antes da mutação, os testes selecionados serão executados mais de uma vez no código original, no mesmo ambiente da análise, para registrar a cobertura, o tempo de execução e eventuais instabilidades. O procedimento registrará os módulos e os testes incluídos em cada projeto. Quando a execução abranger parte da suíte, a interpretação do escore ficará restrita aos testes e módulos avaliados. O custo de execução e os mutantes equivalentes estão entre as limitações mais comuns da REL (Seção~\ref{subsec:limitacoes-desafios}). Para controlar esse custo, serão adotadas as seguintes medidas:
+A execução começará com a confirmação do SHA e a preparação do recorte (Seções~\ref{sec:aquisicao_dados} e~\ref{sec:dados_coletados}). A aprovação da linha de base será verificada pelos logs do comando de teste e pela execução de \verb|cosmic-ray baseline|. Em uma sessão nova, \verb|cosmic-ray init| gerará o inventário inicial. O filtro de operadores e, quando necessário, o script de amostragem delimitarão os casos executados. \verb|cosmic-ray exec| executará os casos selecionados e registrará os resultados na sessão. A exportação em JSON por linha será obtida com \verb|cosmic-ray dump|, e os relatórios em texto e HTML serão gerados com \verb|cr-report| e \verb|cr-html|, respectivamente. A política de custo e os ajustes do recorte estão na Seção~\ref{subsec:amostragem}.
 
-\begin{itemize}
-    \item \textbf{Delimitação dos módulos e amostragem.} A amostragem está entre as estratégias identificadas na REL (Seção~\ref{subsec:estrategias-reducao}). Os módulos serão definidos antes da execução final. O MutPy permite rodar cada módulo separadamente e usar \texttt{--percentage} para amostrar candidatos à mutação. Essa opção aplica uma probabilidade de inclusão e pode produzir quantidades diferentes entre execuções. Cotas fixas por módulo exigirão a seleção externa dos candidatos antes da execução. Serão registrados o critério de seleção, a taxa quando aplicável e os mutantes efetivamente analisados. Para consolidar os resultados por projeto, a agregação considerará os tamanhos dos estratos quando houver taxas de inclusão diferentes e esses tamanhos forem conhecidos. Os escores obtidos por amostragem serão reportados como estimativas para o recorte avaliado.
-    \item \textbf{Restrição ao código coberto.} O parâmetro \texttt{--coverage} restringe a geração a nós da árvore sintática alcançados na linha de base instrumentada pelo MutPy. O escore será interpretado no contexto desse filtro. A cobertura de linhas e ramos será registrada à parte. A contagem de mutantes potenciais em código não coberto exigiria um inventário independente dos candidatos, pois o relatório da execução filtrada não inclui esses mutantes. A restrição por alcance também é empregada por \citeonline{petrovic2021} no contexto de revisão de código.
-    \item \textbf{Filtragem de testes por mutante.} Com \texttt{--coverage}, o MutPy procura omitir os testes cujo registro de cobertura não contém o nó mutado. Na versão 0.6.1, uma falha na iteração das suítes do \texttt{unittest} impede essa filtragem.\footnote{Implementação de \texttt{UnittestTestSuite.iter\_tests} na versão 0.6.1 em \url{https://github.com/mutpy/mutpy/blob/v0.6.1/mutpy/test_runners/unittest_runner.py}.} O piloto verificará o funcionamento da filtragem no executor de cada projeto e medirá o ganho, incluindo o custo da instrumentação e da coleta. Em um lote pequeno, os resultados serão conferidos com os mesmos mutantes e todos os testes selecionados. Se a filtragem não funcionar de forma consistente, o planejamento de tempo considerará a execução desse conjunto de testes para cada mutante.
-    \item \textbf{Limites de tempo e de revisão manual.} O piloto medirá o tempo por mutante e por módulo, a ocorrência de tempos limite e o tempo necessário para classificar um sobrevivente. O parâmetro \texttt{--timeout-factor} define o limite de espera pelo resultado de cada mutante como um múltiplo da duração da linha de base medida pelo MutPy, com base mínima de um segundo. A partir das medidas, serão definidos um orçamento de execução por projeto e um limite de sobreviventes para a classificação independente pelos dois avaliadores. Caso o tempo projetado exceda o orçamento, o recorte de módulos ou a taxa de amostragem será ajustado antes da execução final.
-\end{itemize}
+O tempo limite por mutante será configurado em segundos no TOML, a partir das durações observadas para o comando de teste do recorte original. O valor adotado e sua justificativa serão registrados por projeto antes da execução definitiva. A cobertura será medida com o Coverage.py no código original. Para cada mutante da rodada, será usado o conjunto de testes configurado para o recorte. O uso de cobertura para localizar casos executados durante a anotação é descrito na Seção~\ref{subsec:classificacao-sobreviventes}.
 
 \subsection{Dados Coletados}
 \label{subsec:dados-coletados}
 
-A Tabela~\ref{quad:dados-coletados} resume os dados coletados em cada aplicação e o seu uso na análise.
-
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
+    \small
     \caption{Dados coletados por aplicação}
     \label{quad:dados-coletados}
-    \begin{tabular}{p{4.5cm}p{4.5cm}p{5.5cm}}
+    \begin{tabular}{p{0.37\textwidth}p{0.26\textwidth}p{0.25\textwidth}}
         \toprule
-        \textbf{Dado} & \textbf{Fonte} & \textbf{Uso na análise} \\
+        \textbf{Dado} & \textbf{Fonte} & \textbf{Uso} \\
         \midrule
-        Mutantes gerados, mortos, sobreviventes, com tempo limite ou inválidos & Relatório da ferramenta de mutação & Calcular o escore de mutação a partir dos estados registrados \\
-        Operador e módulo de cada mutante & Relatório da ferramenta de mutação & Comparar o escore por tipo de alteração e por módulo \\
-        Mutantes equivalentes identificados & Classificação manual dos sobreviventes (Seção~\ref{sec:analise-validade}) & Calcular o escore ajustado no recorte com revisão completa \\
-        Cobertura de linhas e de ramos & Ferramenta de cobertura de Python & Contextualizar o alcance da suíte no código avaliado \\
-        Tempo de execução da suíte e da mutação & Medição no ambiente de execução & Estimar o custo da análise \\
+        Identificador, módulo, operador, posição e resultado por mutante & Sessão SQLite e exportação do Cosmic Ray & Q1 e Q4 \\
+        Candidatos, sorteados, filtros e pendências & Inventário e registro da seleção & Q1 e Q4 \\
+        Linhas e ramos cobertos e possíveis & JSON do Coverage.py & Q2 \\
+        Categoria, evidência e avaliações iniciais e finais & Fichas de anotação & Q1 e Q3 \\
+        Duração da linha de base, da sessão e por mutante, quando registrada & Logs e sessão & Q4 \\
         \bottomrule
     \end{tabular}
     \legend{Fonte: Autor (2026).}
 \end{table}
 
-\section{Tratamento dos dados coletados}
+\section{Tratamento dos Dados Coletados}
 \label{sec:dados_coletados}
 
+% Observação 20 do orientador.
 \todo[inline, color=pink]{As etapas de tratamento dos dados estão espalhadas e incompletas. Criei esta subseção para tratar isso. }
-
+% Observação 21 do orientador.
 \todo[inline, color=pink]{Pontos a serem tratados:
 (1) antes da mutação, quais arquivos ficam fora dos alvos (testes, código gerado, migrações) e o critério para tratar testes instáveis, incluindo o número de execuções repetidas da linha de base; 
 (2) depois da mutação, como os relatórios brutos são convertidos para um formato único e como se tratam mutantes inválidos, com tempo limite e duplicados; 
 (3) as verificações de consistência dos números (por exemplo, gerados = mortos + sobreviventes + tempo limite + inválidos). As regras já escritas em outras seções devem apontar para esta subseção, sem repetí-las aqui.}
+% Ajustes 20 e 21. Preparação anterior à mutação, tratamento posterior e conferência das somas.
+Antes da mutação, serão excluídos dos alvos arquivos de teste, \textit{fixtures}, migrações e código gerado. Cada linha de base será executada ao menos duas vezes, no mesmo ambiente, com o mesmo comando e sobre o código original. Serão preservados o relatório, o código de saída e as contagens de testes coletados, aprovados, reprovados e ignorados, conforme o executor. Diferenças entre repetições serão investigadas. Se um teste continuar instável e puder ser isolado, sua exclusão será identificada e justificada. O recorte ajustado será usado em todas as medições e a linha de base será repetida. Um recorte cuja linha de base falhe por motivo ainda não esclarecido ficará fora do cálculo. A impossibilidade de repetir a linha de base será registrada como limitação.
 
+Depois da mutação, os arquivos brutos serão preservados e convertidos em um CSV com um registro por caso, indexado por projeto, SHA, sessão e identificador do mutante. Serão preservados os campos \path{worker_outcome} e \path{test_outcome} da exportação do Cosmic Ray, além da categoria padronizada. A falha atribuível ao código mutado será registrada como morte. Um teste que passe com a alteração aplicada dará origem à categoria sobrevivente. Resultados de término por tempo limite serão mantidos em categoria própria. Mutações com resultado \texttt{incompetent} e falhas de preparação sem evidência de detecção serão classificadas como inválidas. Se o log identificar que o processamento terminou por tempo limite, será usada a categoria correspondente, ainda que a ferramenta registre o mesmo caso como \texttt{incompetent}. Em casos duvidosos, serão inspecionados os logs, preservando-se o estado originalmente informado pelo Cosmic Ray. Reimportações da mesma sessão serão deduplicadas pelo identificador. Alterações idênticas em um mesmo alvo e SHA, geradas por operadores ou posições distintos, serão sinalizadas e preservadas na análise por operador, permitindo identificar sua incidência nos totais.
+
+A consistência será verificada em cada estágio a partir dos inventários exportados antes e depois da filtragem e do registro da amostragem. O total de casos brutos da sessão inicial deve corresponder aos filtrados mais os candidatos elegíveis. Os elegíveis serão divididos em sorteados e não sorteados. Os sorteados serão divididos em pendentes e processados. Por fim, para os casos processados, será verificada a identidade $M+S+T+I=\text{total processado}$. O indicador definitivo será calculado após resolver as pendências do recorte e conferir os totais com os relatórios brutos.
+
+\subsection{Classificação dos Mutantes Sobreviventes}
+\label{subsec:classificacao-sobreviventes}
+
+% Observação 22 do orientador.
 \todo[inline, color=pink]{Sobre a anotação manual. A classificação dos sobreviventes está prevista com dois avaliadores  e kappa de Cohen, mas o procedimento está incompleto. Criem uma subseção própria aqui.
 Pontos a serem tratados:
 (1) sobre você no papel e viés de vocês como avaliadores. Como vocês não tem experiência com testes de mutação, isso também precisa ser registrado como ameaça à validade.;
 (2) definições mutuamente exclusivas das categorias. Hoje "difícil de detectar" e "inadequação da suíte" se sobrepõem. A regra para decidir equivalência, o que o avaliador vê e a calibração em amostra no piloto;
 (3) a avaliação da concordância. Estabelecer o limiar aceitável, o que fazer se for baixo, quem resolve as divergências e o relato também da concordância percentual; }
+% Observação 23 do orientador.
+\todo[color=yellow, size=\tiny]{Como se garante a independência sendo que vocês mesmos são os avaliadores?}
+% Ajustes 22 e 23. Regras exclusivas, pacote de evidências, calibração, independência e concordância.
+Os dois autores farão a anotação. Ambos estão em formação na aplicação de testes de mutação e participaram do desenho do estudo, o que pode favorecer interpretações semelhantes. A independência será preservada no julgamento inicial de cada caso. Cada autor receberá o mesmo pacote de evidências, preencherá sua própria ficha e registrará a justificativa antes de acessar a avaliação do outro. O pacote incluirá o código e o \textit{diff}, os testes do recorte, a localização do mutante, o resultado da execução e, quando disponível, cobertura por contexto para identificar quais testes alcançaram a região. A inspeção de cobertura indica alcance, enquanto o efeito da alteração e a adequação das verificações exigem análise do código e dos testes.
 
+A decisão seguirá a ordem abaixo, com uma categoria por sobrevivente:
+\begin{enumerate}
+    \item \textbf{Equivalente.} Há justificativa de que a alteração preserva o comportamento observável para as entradas e condições válidas do programa, mesmo fora dos testes atuais. A análise seguirá as orientações de \citeonline{yao2014}, registrando o argumento semântico e as evidências em favor da equivalência. Um contraexemplo descarta essa classificação.
+    \item \textbf{Inadequação da suíte.} Há evidência de teste ausente, entrada insuficiente para produzir diferença ou verificação insuficiente. Inclui casos em que a região mutada deixa de ser exercitada ou em que uma diferença chega a um resultado observável, mas esse resultado não é verificado.
+    \item \textbf{Difícil de detectar.} A região é exercitada e a mutação produz uma diferença no estado interno, mas a diferença não se propaga ao comportamento observável na execução examinada. Essa categoria exige evidência de infecção e de ausência de propagação, após avaliar as regras anteriores \cite{ammann2016,barr2015}.
+    \item \textbf{Indeterminado.} As evidências disponíveis são insuficientes para sustentar uma das decisões anteriores. A dúvida será registrada.
+\end{enumerate}
 
-
-
+Antes da anotação principal, os autores aplicarão a ficha a um pequeno conjunto de sobreviventes do piloto e discutirão os casos divergentes para calibrar as regras. Na rodada principal, as decisões serão registradas independentemente. Antes da conciliação, serão calculados a concordância percentual e o $\kappa$ de Cohen. Adota-se $\kappa\geq 0{,}70$ como limiar operacional do estudo. Se o valor for inferior ou indefinido, os autores examinarão a distribuição das categorias e as causas das divergências e, quando necessário, revisarão a ficha e farão nova rodada independente, preservando os resultados iniciais e registrando a revisão. Os casos divergentes serão resolvidos por consenso entre os autores. Se a evidência continuar insuficiente, a decisão final será indeterminada. A seleção dos sobreviventes a revisar segue a Seção~\ref{subsec:amostragem}.
 
 \section{Análise dos Resultados e Ameaças à Validade}
 \label{sec:analise-validade}
 
-A métrica principal é o escore de mutação sobre os mutantes não equivalentes, a mais usada na REL (Seção~\ref{subsec:metricas-utilizadas}). O escore bruto será calculado com $E = 0$ a partir dos estados dos mutantes, com inválidos e tempos limite informados separadamente. O escore ajustado pela equivalência será calculado para o recorte cujos sobreviventes tiverem sido integralmente revisados. Quando a revisão abranger apenas uma amostra de sobreviventes, as proporções das categorias serão apresentadas para essa amostra. A análise será descritiva por aplicação, por operador e por módulo. Com apenas seis aplicações, a relação entre cobertura e escore será examinada de forma exploratória, sem inferência estatística, e comparada às conclusões de \citeonline{inozemtseva2014} e de \citeonline{just2014}.
+Os resultados serão apresentados descritivamente por aplicação, por família de operadores e por módulo, com as medidas definidas na Seção~\ref{subsec:gqm-msr}. Para a relação entre cobertura e indicador, serão examinados os padrões observados nos recortes e o contexto de cada projeto. As classes de sobrevivência serão discutidas com base nas evidências das fichas. O custo será descrito junto com o tamanho do recorte e as frações amostradas. A síntese relacionará os resultados à questão geral e aos estudos da REL. A seleção intencional e o número de unidades de análise motivam uma interpretação exploratória.
 
+\subsection{Ameaças à Validade}
+\label{subsec:ameacas-validade}
 
-
-Os mutantes sobreviventes serão classificados em três categorias, que correspondem aos fatores mais frequentes da REL Seção~\ref{subsec:fatores-sobrevivencia}: equivalente, sem diferença de comportamento a detectar; difícil de detectar, em que a alteração altera o estado interno mas o efeito não chega a um resultado observado (infecção sem propagação); e inadequação da suíte, por falta de cobertura ou de verificações \cite{ammann2016, barr2015}. Dois anotadores classificarão os sobreviventes de forma \textcolor{red}{independente} \todo[color=yellow, size=\tiny]{Como se garante a independência sendo que vocês mesmos são os avaliadores?}, com procedimento de decisão de equivalência como o de \citeonline{yao2014}, e a concordância será medida pelo coeficiente kappa de Cohen, com divergências resolvidas por consenso. Se houver muitos sobreviventes, será classificada uma amostra estratificada por operador.
-
-
-
-
- 
-
-As ameaças à validade seguem as quatro categorias de \citeonline{wohlin2015}, vistas na Seção~\ref{subsec:planejamento-mensuracao}:
-
-\begin{itemize}
-    \item \textbf{Externa:} seis projetos Python, escolhidos de forma não aleatória, não permitem generalizar para outras linguagens nem para outras aplicações web. Variar o tamanho e o domínio dos projetos reduz a ameaça \cite{ashong2025b};
-    \item \textbf{Construção:} mutantes não são defeitos reais, embora \citeonline{just2014} mostrem associação entre os dois. Como a mutação atinge só o código Python, o escore não mede a detecção de alterações na interface ou na navegação \cite{li2014webtesting};
-    \item \textbf{Interna:} a classificação de equivalência é subjetiva e testes instáveis distorcem o escore. Os dois anotadores, a concordância medida e a execução repetida da linha de base reduzem a ameaça;
-    \item \textbf{Conclusão:} a amostra pequena de aplicações e a amostragem de mutantes tornam o escore uma estimativa. Por isso, o resultado será descrito sem generalização estatística;
-    \item \textbf{Reprodutibilidade:} o registro das versões, das dependências e das datas de coleta (Seção~\ref{sec:selecao-preparacao}) permite repetir a análise \cite{vidoni2022}.
-\end{itemize}
-
-
-
+% Observação 24 do orientador.
 \todo[inline, color=pink]{Criem uma subseção específica para as ameaças à validade.}
-
+% Observação 25 do orientador.
 \todo[inline, color=pink]{
 Ameaças que ainda precisam ser tratadas:
 (1) viés de sobrevivência na seleção (só entram projetos cujos testes passam e que a ferramenta consegue mutar);
@@ -261,16 +370,32 @@ Ameaças que ainda precisam ser tratadas:
 (4) defeitos da ferramenta, como o do unittest no 0.6.1;
 (5) seleção de módulos pelos autores e instantâneo de um único commit;
 (6) viés dos anotadores, que são os próprios autores;}
+% Ajustes 24 e 25. Ameaças por categoria, atualizadas para a ferramenta e o desenho adotados.
+\begin{itemize}
+    \item \textbf{Externa.} O estudo usará seis aplicações Python de uma única plataforma, em uma revisão por projeto. A busca por metadados do GitHub pode omitir aplicações elegíveis. O requisito de linha de base aprovada e de compatibilidade técnica favorece projetos com ambientes e suítes mais fáceis de reproduzir. Serão registrados os limites da busca e os motivos das exclusões. A variedade de tamanho e domínio amplia os contextos observados sem alterar o caráter intencional da seleção.
+    \item \textbf{De construto.} A capacidade de detectar alterações artificiais é condicionada pelo recorte de módulos e testes e pela implementação dos operadores. As implicações da evidência disponível em Java, do UOI e SBR adotados, da política de cobertura e da amostragem estão descritas na Seção~\ref{subsec:gqm-msr}.
+    \item \textbf{Interna.} Instabilidade dos testes, defeitos da ferramenta ou do operador local e vieses dos próprios autores podem afetar os resultados. Serão usadas execuções repetidas da linha de base, checagens dos operadores em exemplos pequenos, inspeção de falhas e anotação independente calibrada. As verificações técnicas se referem ao Cosmic Ray e ao ambiente adotado. Os resultados exploratórios obtidos com MutPy serão identificados como pilotos, sem integrar os indicadores da execução definitiva.
+    \item \textbf{De conclusão.} A escolha intencional dos módulos, o número de aplicações e a amostragem de mutantes e sobreviventes limitam a precisão e o alcance das conclusões. Serão reportados denominadores, estratos, cotas, resultados inconclusivos e concordância, com interpretação descritiva.
+\end{itemize}
+
+A rastreabilidade será sustentada pelos registros de seleção, aquisição, preparação, execução e tratamento das Seções~\ref{sec:selecao-preparacao}, \ref{sec:aquisicao_dados} e~\ref{sec:dados_coletados}.
 
 \section{Decisões em Aberto para o TCC 2}
 \label{sec:decisoes-abertas}
 
-As atividades da segunda etapa estão na Seção~\ref{subsec:segunda-etapa}. Os seis projetos e as famílias de operadores AOR, LCR, ROR, UOI e SBR já foram definidos. Com o MutPy como ferramenta prevista, permanecem em aberto as seguintes decisões:
+Conforme a Figura~\ref{fig:cronograma-etapa2}, a segunda etapa começará com a revisão do protocolo e a seleção definitiva dos seis projetos. Antes da rodada definitiva, serão fixados e registrados o SHA e o ambiente de cada aplicação, a lista de módulos e testes, a versão das dependências e da configuração, os limites de tempo e as cotas de mutação e anotação. O Cosmic Ray é a ferramenta adotada, com a versão 8.9.0 documentada no piloto. A versão do ambiente definitivo será registrada após a verificação de compatibilidade nos projetos selecionados. Após a execução, serão tratados os dados brutos, analisados os resultados e documentadas as evidências necessárias para responder à questão de pesquisa.
 
-\begin{itemize}
-    \item Fixar a versão do MutPy e dos executores de testes, confirmar a compatibilidade com os seis projetos e validar o uso de COI e SDL como aproximações de UOI e SBR (Seção~\ref{subsec:ferramenta-operadores}).
-    \item Definir os módulos e testes de cada projeto, confirmar o funcionamento da filtragem por cobertura e estabelecer a taxa de amostragem ou a cota por módulo, o fator de tempo limite e o orçamento de execução a partir das medições do piloto (Seção~\ref{subsec:execucao-controle-custo}).
-    \item Definir o tamanho da amostra de sobreviventes a classificar em função do volume observado e do tempo disponível para avaliação independente e consenso (Seção~\ref{sec:analise-validade}).
-\end{itemize}
+\section{Considerações Finais do Capítulo}
+\label{sec:conclusao-planejamento-msr}
 
+% Observação 26 do orientador.
 \todo[inline, color=pink]{Falta escrever a conlusão.}
+% Ajuste 26. Fechamento do planejamento e ligação com a execução prevista no cronograma.
+O capítulo definiu o procedimento para recuperar e selecionar aplicações, obter revisões identificáveis e avaliar os testes por meio do indicador de mutação, da cobertura e da análise dos sobreviventes. Os pilotos documentam a viabilidade de partes desse procedimento. A seleção final, a execução e a análise dos resultados serão realizadas na segunda etapa da monografia. O registro das escolhas, das exclusões e dos artefatos permitirá examinar as condições sob as quais os resultados foram obtidos.
+
+\subsection{Uso de Inteligência Artificial na Elaboração do Capítulo}
+\label{subsec:uso-ia-planejamento-msr}
+
+O ChatGPT foi utilizado para interpretar as anotações do orientador, confrontá-las com o cronograma da monografia e apoiar a reestruturação e a redação desta versão em LaTeX. A ferramenta também apoiou a conferência de referências e da documentação técnica, a preparação de consultas de triagem no GitHub e a verificação de um exemplo de contagem de linhas de código no SearXNG. O roteiro e a configuração do piloto serviram de base para descrever a preparação do ambiente e a aplicação do Cosmic Ray.
+
+As decisões metodológicas propostas e o texto elaborado com esse apoio serão revisados pelos autores antes da entrega. Os exemplos verificados e os artefatos do piloto foram usados para documentar a etapa de planejamento. A triagem definitiva, o registro da linha de base por projeto, a anotação dos sobreviventes e a análise de resultados seguem o procedimento e o cronograma apresentados neste capítulo.
