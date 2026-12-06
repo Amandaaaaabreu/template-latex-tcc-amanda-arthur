@@ -1,11 +1,11 @@
 \chapter{Planejamento da Mineração de Repositórios}
 \label{cap:planejamento-tcc2}
 
-Este capítulo planeja a segunda etapa do trabalho: a aplicação do teste de mutação às suítes de testes de aplicações web de código aberto. O planejamento segue o método de Mineração em Repositórios da \citeonline{acmsigsoft} e as três etapas propostas por \citeonline{vidoni2022}, que são planejamento, execução e análise. Ele também usa as decisões que a REL (Capítulo~\ref{cap:revisao-literatura}) deixou para esta proposta. Os critérios de seleção dos projetos e as atividades da segunda etapa já constam nas Seções~\ref{sec:metodologia} e~\ref{sec:secao17}.
+Este capítulo planeja a segunda etapa do trabalho: a aplicação do teste de mutação às suítes de testes de aplicações web de código aberto. O planejamento da mineração de repositórios segue as etapas de planejamento, execução e análise propostas por \citeonline{vidoni2022} e adota como referência as orientações de \citeonline{acmsigsoft}. Ele também usa as decisões que a REL (Capítulo~\ref{cap:revisao-literatura}) deixou para esta proposta. Os critérios de seleção dos projetos e as atividades da segunda etapa já constam nas Seções~\ref{sec:metodologia} e~\ref{sec:secao17}.
 
 \todo[inline, color=pink]{Eu substituí o termo RSL por REL, em todo o capítulo. Lembrem-se: vocês não fizeram a revisão sistemática da literatura.}
 
-\todo[inline, color=pink]{Escrever um parágrafo com a Justificativa do por que o método MR é adequado para a observação do problema da pesquisa de vocês.}
+A mineração de repositórios é adequada ao estudo porque o código-fonte e os testes existentes em cada aplicação podem ser obtidos em uma mesma revisão, preservando a correspondência entre a implementação e a suíte que a acompanha. O GitHub também fornece evidências para verificar a origem e a atividade dos projetos. A partir dos artefatos obtidos, a execução automatizada dos testes de mutação produz os registros que serão analisados quantitativamente. Assim, os repositórios fornecem os artefatos de entrada, e a execução fornece os resultados sobre a capacidade de detecção dos testes avaliados \cite{acmsigsoft,vidoni2022}.
 
 
 \todo[inline, color=pink]{Assim como eu já havia feito nas correções do cap.  1 e 2, eu utilizei a tradução da mutation score como escore de mutação, em função do estrangeirismo. Nas correções dos caps. 1 e 2 eu utilizei indicador de mutação. Por favor, acertem isso nos caps anteriores, para manter a consistência.}
@@ -39,42 +39,36 @@ A solução avaliará a eficácia da suíte de testes de cada aplicação pela s
 Essa escolha delimitará o que o resultado permite afirmar. Conforme a Seção~\ref{subsec:testes-web}, o escore de mutação informa a capacidade da suíte de detectar alterações nos artefatos que foram mutados \cite{li2014webtesting}. Aqui, esses artefatos serão a lógica do código Python, e não a interface ou a navegação da aplicação. A solução tem quatro passos:
 
 \begin{enumerate}
-    \item Selecionar seis aplicações web de código aberto no GitHub, verificar a execução dos testes e registrar o ambiente de cada projeto (Seção~\ref{sec:selecao-preparacao});
+    \item Selecionar as aplicações web de código aberto (Seção~\ref{sec:selecao-preparacao}) e preparar as revisões, os ambientes e os testes a executar (Seção~\ref{sec:aquisicao_dados});
     \item Medir a linha de base, executando os testes incluídos no estudo sobre o código original e registrando a cobertura e o tempo de execução (Seção~\ref{sec:execucao-mutantes});
     \item Gerar e executar os mutantes com uma ferramenta de mutação para Python, com o custo controlado (Seção~\ref{sec:execucao-mutantes});
     \item Classificar os mutantes sobreviventes e analisar o escore de mutação e os fatores de sobrevivência (Seção~\ref{sec:analise-validade}).
 \end{enumerate}
 
-\section{Unidade de Análise e Unidade de Observação }
+\section{Unidade de Análise e Unidade de Observação}
 \label{sec:unidade-analise}
 
-\todo[inline, color=pink]{Criei essa subseção para a unidade de análise. Ela ficou subtratada na seção de seleção dos projetos. Confiram cuidadosamente no restante do texto se: a) a unidade de análise e a unidade de observação não ficou com definição duplicada, b) a definição/vocabulário de cada uma está clara e consistente. Ex: "aplicação", "projeto" e "suíte" de testes" são termos que aparecem em vários lugares; c) se as referências cruzadas estão corretas.}
-
-\todo[inline, color=pink]{Isso se fez neceário para distinguir unidade de análise de unidade de observação.
-A) Unidade de análise: aquilo sobre o que as conclusões falam. Para a pergunta de vocês, é a suíte de testes avaliada de cada aplicação (n = 6)
-B) unidade de observação: aquilo que é medido. Para a QP de vocês, são os mutantes gerados e classificados (n = 1.000+).
-}
-
-\todo[inline, color=pink]{O parágrafo afirma que o commit é fixo e que a suíte avaliada é um recorte. Isso precisa ficar coerente com a Seção "Decisões em Aberto" e com o registro de reprodutibilidade, que hoje o está pendente. Fica incoerente afirmar "commit fixo" na definição e deixar o registro como pendência sem prazo.}
-
-A unidade de análise deste estudo é a \textbf{suíte de testes avaliada} de cada aplicação, isto é, o conjunto de testes e de módulos-alvo efetivamente selecionados para a execução, em um \textit{commit} fixo do repositório (Seção~\ref{subsec:execucao-controle-custo}). Como a execução pode abranger apenas parte da suíte do projeto, as conclusões referem-se a esse recorte, e não à suíte completa. O estudo reúne, portanto, seis unidades de análise. A unidade de observação é o \textbf{mutante}, de que se registram o estado (morto, sobrevivente, com tempo limite ou inválido), o operador e o módulo (Tabela~\ref{quad:dados-coletados}). O operador e o módulo servem para detalhar o escore de cada suíte e não constituem unidades de análise. Sobre os mutantes sobreviventes incide, ainda, a classificação manual (Seção~\ref{sec:analise-validade}), cuja unidade de anotação é o sobrevivente e sobre a qual se mede a concordância entre os avaliadores. Como os mutantes de um mesmo módulo ou aplicação não são observações independentes, o grande número de mutantes não amplia o número de unidades
+A unidade de análise planejada é a \textbf{suíte de testes avaliada} de cada uma das seis aplicações. Entende-se por suíte avaliada o conjunto de testes efetivamente executado sobre os módulos-alvo do projeto. A Seção~\ref{sec:aquisicao_dados} estabelece como identificar a revisão correspondente antes da execução definitiva. Quando apenas parte da suíte for executada, as conclusões ficam restritas ao conjunto de testes e módulos avaliado. A unidade de observação é cada \textbf{mutante}, identificado no registro da execução por seu projeto, módulo e operador, entre outros campos descritos na Tabela~\ref{quad:dados-coletados}. Para a classificação manual, a unidade de anotação é cada mutante sobrevivente incluído na revisão. Como mutantes do mesmo módulo ou projeto podem compartilhar código e testes, o número de mutantes observados não amplia o número de unidades de análise.
 
 \section{Seleção dos Projetos}
 \label{sec:selecao-preparacao}
 
+O GitHub foi escolhido por disponibilizar, em uma mesma plataforma, os repositórios Git dos quais se obtêm o código e os testes, além de registros públicos de manutenção e contribuição. Esses recursos permitem verificar a origem do código e reunir evidências datadas sobre os candidatos. Projetos pessoais, repositórios inativos e cópias do mesmo projeto exigem triagem, pois a disponibilidade pública por si só é insuficiente para estabelecer a adequação ao estudo \cite{vidoni2022}.\footnote{Kalliamvakou et al. \textit{The Promises and Perils of Mining GitHub}. MSR, 2014, p.~92--101. DOI: \url{https://doi.org/10.1145/2597073.2597074}.}
 
-\todo[inline, color=pink]{Justificar a escolha do GitHub como fonte de dados, com base em referências. Ele é só nomeado. Abordem os riscos da plataforma (forks, projetos pessoais, inativos (como o próprio MutPy)).}
+[ATENÇAO] A busca inicial foi manual no GitHub. Foram selecionados intencionalmente seis projetos, listados na Tabela~\ref{tab:projetos-selecionados}, buscando variar o tamanho e o domínio das aplicações. O número de projetos delimita o esforço de preparar os ambientes, executar as suítes e analisar os resultados de mutação. A diversidade de tamanho e de domínio amplia os contextos observados dentro da amostra \cite{ashong2025b}. A lista completa e a ordem dos candidatos iniciais ainda precisam ser recuperadas para documentar como se chegou aos seis projetos.
 
+\subsection{Critérios e regras de verificação}
+\label{subsec:criterios-repositorios}
 
-
-A fonte dos dados é o GitHub. Os projetos da segunda etapa foram selecionados manualmente no GitHub. A amostra não aleatória reúne seis repositórios, identificados na Seção~\ref{sec:execucao-mutantes}, aos quais foram aplicados os seguintes critérios:
+A lista a seguir reúne os critérios que serão usados para verificar a elegibilidade dos projetos já selecionados. Em cada item, a regra indica a evidência necessária e a condição de exclusão correspondente.
 
 \begin{enumerate}
-    \item possuir suíte de testes automatizados;
-    \item ser uma aplicação web;
-    \item ser desenvolvido em Python;
-    \item ter entre 100 e 100.000 linhas de código;
-    \item ter atividade da comunidade nos últimos 12 meses.
+    \item \textbf{Origem e licença.} Incluir repositórios públicos com licença de código aberto identificada no arquivo de licença da revisão consultada. Conferir a origem e manter um repositório por projeto. Excluir cópias, \textit{forks} e duplicatas do projeto original.
+    \item \textbf{Aplicação web em Python.} Incluir projetos que ofereçam funcionalidades de aplicação por interface web ou API HTTP e implementem em Python a lógica que será avaliada. Confirmar no README, na configuração de execução e no código de entrada da aplicação. Excluir bibliotecas, frameworks, exemplos isolados e projetos cujo código-alvo seja escrito em outra linguagem. O recorte delimita o contexto e torna comparável a aplicação da ferramenta de mutação aos alvos.
+    \item \textbf{Suíte de testes automatizados.} Confirmar arquivos de teste versionados e um executor capaz de coletar pelo menos um teste do recorte avaliado. O mínimo comprova a existência de testes executáveis, e os totais registrados na linha de base caracterizam a extensão da suíte. Excluir projetos sem testes automatizados aplicáveis ao recorte. O critério preserva o objeto avaliado pelo estudo \cite{just2014}.
+    \item \textbf{Tamanho.} Verificar se o projeto tem de 100 a 100.000 linhas de código Python da aplicação, inclusive. Para a conferência, aplicar o \texttt{cloc} aos arquivos Python versionados nos diretórios da aplicação, no SHA de referência, excluindo linhas em branco, comentários, testes, \textit{fixtures}, migrações e código gerado. Registrar a versão do contador, os caminhos incluídos e as exclusões. Excluir projetos fora do intervalo. O limite superior ajuda a conter o custo da execução, enquanto a faixa permite reunir aplicações de tamanhos variados.
+    \item \textbf{Atividade da comunidade.} Verificar pelo menos um evento humano documentado, como um commit, uma \textit{issue} ou um \textit{pull request}, nos 12 meses anteriores à data de corte comum. Registrar essa data e o tipo, a data e o link do evento. Excluir projetos sem evidência no intervalo. Esse critério delimita a amostra a projetos com sinais recentes de manutenção ou participação.
+    \item \textbf{Viabilidade da execução.} Confirmar, no ambiente registrado, que os testes do recorte passam sobre o código original e que a ferramenta consegue gerar e executar ao menos um mutante em um módulo-alvo. Excluir da execução final os projetos cuja inviabilidade seja confirmada após a preparação e registrar a causa. Casos ainda sem evidência permanecem pendentes de verificação. Esse requisito permite atribuir falhas observadas ao código mutado em condições controladas \cite{ammann2016}.
 \end{enumerate}
 
 \todo[inline, color=pink]{Os critérios são justificados por analogia com outros artigos. Não há conexão direta com o problema em questão. Por que esses foram selecionados e não outros? Quantos candidatos, quantos descartados e por qual(is) critério(s)?. Qual foi a busca usada e a regra para chegar nestes seis projetos especificamente?}
