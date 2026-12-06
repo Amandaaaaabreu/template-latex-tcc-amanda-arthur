@@ -18,13 +18,13 @@ Embora robusta, a interpretação da técnica exige cautela. Fenômenos como a p
 
 Apesar desses desafios, há fortes evidências do valor prático dessa técnica. Em um estudo longitudinal de seis anos no Google envolvendo cerca de 15 milhões de mutantes, constatou-se que desenvolvedores expostos à análise de mutação passaram a escrever mais testes e mais robustos, sendo que 70\% dos bugs de alta prioridade analisados apresentavam ao menos um mutante acoplado \cite{petrovic2021}.
 
-No contexto específico de aplicações web, \citeonline{yandrapally2021} investigaram a utilização da análise de mutação para avaliar testes ponta a ponta, propondo a ferramenta MAEWU, que aplica 16 operadores de mutação derivados da análise de 250 relatos de bugs ao DOM dinâmico do navegador. Contudo, a RSL realizada neste trabalho, consolidando 37 estudos publicados entre 2010 e 2026, com predominância de ferramentas voltadas à linguagem Java, como MuJava e PIT, além de Major e Proteum, aponta que a literatura sobre o uso de testes de mutação para avaliar suítes de aplicações web ainda é escassa. Esse descompasso entre a relevância das aplicações web modernas e a restrição de pesquisas na área evidencia a necessidade de investigações aprofundadas sobre a aplicabilidade e eficácia dos testes de mutação nesse domínio.
+No contexto específico de aplicações web, \citeonline{yandrapally2021} investigaram a utilização da análise de mutação para avaliar testes ponta a ponta, propondo a ferramenta MAEWU, que aplica 16 operadores de mutação derivados da análise de 250 relatos de bugs ao DOM dinâmico do navegador. Contudo, a REL realizada neste trabalho, consolidando 37 estudos publicados entre 2010 e 2026, com predominância de ferramentas voltadas à linguagem Java, como MuJava e PIT, além de Major e Proteum, aponta que a literatura sobre o uso de testes de mutação para avaliar suítes de aplicações web ainda é escassa. Esse descompasso entre a relevância das aplicações web modernas e a restrição de pesquisas na área evidencia a necessidade de investigações aprofundadas sobre a aplicabilidade e eficácia dos testes de mutação nesse domínio.
 
 \section{Problema}
 
 Apesar da ampla adoção de suítes automatizadas, a obtenção de resultados positivos e de alta cobertura de código não garante, por si só, que o software esteja livre de defeitos. A aprovação dos testes depende da presença de oráculos capazes de perceber comportamentos incorretos, o que evidencia a carência de um método consolidado para aferir a eficácia de suítes voltadas a aplicações web \cite{yandrapally2021}. 
 
-Além disso, a aplicação de testes de mutação para mitigar essa lacuna esbarra em obstáculos práticos significativos. Conforme apontado na RSL deste trabalho, o custo computacional e o esforço humano figuram como limitações em cerca de dois terços dos estudos, enquanto a gestão de mutantes equivalentes, que mantêm a semântica do programa e exigem frequentes análises manuais, afeta pouco mais da metade \cite{yao2014}. A interpretação torna-se ainda mais complexa ao distinguir se um mutante sobrevivente é equivalente, fruto de inadequação da suíte ou um mutante "teimoso" \cite{yao2014}.
+Além disso, a aplicação de testes de mutação para mitigar essa lacuna esbarra em obstáculos práticos significativos. Conforme apontado na REL deste trabalho, o custo computacional e o esforço humano figuram como limitações em cerca de dois terços dos estudos, enquanto a gestão de mutantes equivalentes, que mantêm a semântica do programa e exigem frequentes análises manuais, afeta pouco mais da metade \cite{yao2014}. A interpretação torna-se ainda mais complexa ao distinguir se um mutante sobrevivente é equivalente, fruto de inadequação da suíte ou um mutante "teimoso" \cite{yao2014}.
 
 Soma-se a isso, o fato da técnica possuir fronteiras intrínsecas: nem todas as falhas reais encontram correspondência direta nos mutantes gerados \cite{just2014}. Equipes de desenvolvimento e pesquisadores enfrentam, portanto, o desafio de medir com precisão a eficácia de testes em aplicações web, levando em conta custo, operadores, ferramentas e a ambiguidade dos mutantes sobreviventes.
 
@@ -102,7 +102,7 @@ Esta subseção apresenta a metodologia adotada neste trabalho, descrita pela es
 
 \begin{figure}[H]
     \centering
-    \caption{Estrutura de tomada de decisão de pesquisa}
+    \caption{Estrutura de Tomada de Decisão de Pesquisa}
     \label{fig:estrutura-decisao}
     \includegraphics[width=0.9\textwidth]{figuras/estrutura-pesquisa.png}
 \end{figure}
@@ -128,8 +128,6 @@ Esta subseção visa apresentar a estrutura do documento e o que está presente 
 
     \item \textbf{Proposta da Solução:} descrição da abordagem para avaliar a eficácia das suítes de testes, com ferramentas, operadores e estratégias de redução de custo escolhidos a partir da revisão; definição dos procedimentos a serem realizados;
 
-    \item \textbf{Execução e Resultados:} relato das atividades executadas sobre as aplicações web de código aberto e dos seus resultados, além de discussões sobre suas implicações e ameaças à validade; e
-
     \item \textbf{Conclusão:} visão geral dos resultados encontrados e de como estes respondem à questão norteadora; além disso, também são discutidas as limitações deste trabalho e as oportunidades de trabalhos futuros.
 \end{itemize}
 
@@ -143,7 +141,7 @@ O trabalho é desenvolvido em duas etapas: a primeira concentra a revisão estru
 
 \begin{figure}[H]
     \centering
-    \caption{Fluxo de atividades da primeira etapa da monografia}
+    \caption{Fluxo de Atividades da Primeira Etapa da Monografia}
     \label{fig:exemplo}
     \includegraphics[width=0.8\textwidth]{figuras/fluxo-atividade.png}
     \fonte{Autor (2026).}
@@ -151,7 +149,7 @@ O trabalho é desenvolvido em duas etapas: a primeira concentra a revisão estru
 
 \begin{figure}[H]
     \centering
-    \caption{Cronograma realizado na primeira etapa da monografia}
+    \caption{Cronograma Realizado na Primeira Etapa da Monografia}
     \label{fig:cronograma-etapa1}
     \includegraphics[width=1.0\textwidth]{figuras/selecao-artigos.png}
     \fonte{Autor (2026).}
@@ -192,7 +190,7 @@ Esta subseção apresenta as atividades previstas para a segunda etapa desta mon
 
 \begin{figure}[H]
     \centering
-    \caption{Fluxo de atividades da segunda etapa da monografia}
+    \caption{Fluxo de Atividades da Segunda Etapa da Monografia}
     \label{fig:exemplo}
     \includegraphics[width=0.8\textwidth]{figuras/Fluxo-de-Atividades-da-Monografia.png}
 \end{figure}
@@ -201,7 +199,7 @@ Esta subseção apresenta as atividades previstas para a segunda etapa desta mon
 
 \begin{figure}[H]
     \centering
-    \caption{Cronograma a ser realizado na segunda etapa da monografia}
+    \caption{Cronograma a Ser Realizado na Segunda Etapa da Monografia}
     \label{fig:cronograma-etapa2}
     \includegraphics[width=1.0\textwidth]{figuras/cronograma-2.png}
     \fonte{Autor (2026).}
@@ -229,3 +227,11 @@ Esta subseção apresenta as atividades previstas para a segunda etapa desta mon
     \item \textbf{Apresentação do Trabalho Finalizado:} preparação e apresentação da versão final da monografia à banca avaliadora.
 
 \end{itemize}
+
+\section{Uso de Inteligência Artificial neste capítulo}
+\label{sec:ia-cap1}
+
+
+Na elaboração deste capítulo, foi utilizada a ferramenta de inteligência artificial generativa Claude (modelo Claude Sonnet 5.5) \cite{anthropic2026claude} como apoio, em três momentos. O Claude auxiliou na formatação do texto em \LaTeX{}, na correção ortográfica e gramatical de trechos escritos pelos autores e na revisão da clareza das frases. Também foi usado para gerar as imagens que ilustram o capítulo, a partir de descrições fornecidas pelos autores.
+
+O conteúdo do capítulo, isto é, o contexto, o problema, a questão de pesquisa, os objetivos, a metodologia e o cronograma, foi definido pelos autores. Eles revisaram o texto corrigido e as imagens geradas, e conferiram se estavam de acordo com o que pretendiam expressar antes de incorporá-los ao capítulo. A ferramenta não é considerada autora nem assume responsabilidade pelo conteúdo. Esse uso está em consonância com a Resolução CNE/CP nº 1/2026 \cite{brasil2026resolucao}, em especial quanto à transparência do uso e à responsabilidade humana (arts. 10 e 28).
