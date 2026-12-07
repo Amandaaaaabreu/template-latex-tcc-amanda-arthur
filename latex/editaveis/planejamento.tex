@@ -15,26 +15,20 @@ Na segunda etapa, serão selecionadas seis aplicações, preparados os respectiv
 
 
 
-% Observação 06 do orientador.
-\todo[inline, color=pink]{Ainda na subseção do GQM, depois de definir as medidas, tratem a validade delas em um parágrafo final:
- (1) citem evidência específica que a validade para Python e aplicações web também é demonstrada ou declarem que não está demonstrado e tratem como limitação, já que vocês de citam \citeonline{just2014} que é em Java. 
- (2) declarem e justifiquem os desvios em relação à medida validada, que alteram o significado do escore: o subconjunto de operadores, as aproximações COI e SDL no lugar de UOI e SBR, o filtro \texttt{--coverage} e a amostragem de mutantes; 
- (3) reconhecer que a eficácia da suíte é multidimensional e que a cobertura complementa o escore, sem substituí-lo, relacionando com \citeonline{inozemtseva2013}. As consequências desses limites devem ser tratadas nas ameaças à validade de construto, apenas com referência cruzada, sem repetir o argumento.}
-% Ajustes 04 a 06. GQM, fórmulas, fontes, estimativa estratificada e validade das medidas após a adoção do Cosmic Ray.
 A abordagem \textit{Goal, Question, Metric} (GQM) vincula o objetivo do estudo às questões específicas e às medidas usadas para respondê-las \cite{basili1994}.
 
 \textbf{Objetivo:} Analisar as suítes automatizadas de aplicações web de código aberto em Python, com a finalidade de avaliar sua eficácia na detecção de alterações artificiais, do ponto de vista de quem avalia e mantém essas suítes. A questão geral é como avaliar a eficácia de uma suíte de testes automatizados na detecção de defeitos de aplicações web por meio de testes de mutação.
 
 \begin{itemize}
-    \item \textbf{Q1.} Que proporção dos mutantes é detectada e como ela varia entre projetos, famílias de operadores e módulos? Serão usados os números de mutantes por estado e o indicador de mutação bruto e ajustado.
-    \item \textbf{Q2.} Qual é o alcance dos testes nos módulos avaliados e como a cobertura se relaciona com o indicador de mutação? Serão usadas as coberturas de linhas e de ramos, confrontadas de forma descritiva com os resultados da Q1.
+    \item \textbf{Q1.} Que proporção dos mutantes é detectada e como ela varia entre projetos, famílias de operadores e módulos? Serão usados os números de mutantes por estado e o escore de mutação bruto e ajustado.
+    \item \textbf{Q2.} Qual é o alcance dos testes nos módulos avaliados e como a cobertura se relaciona com o escore de mutação? Serão usadas as coberturas de linhas e de ramos, confrontadas de forma descritiva com os resultados da Q1.
     \item \textbf{Q3.} Que fatores são identificados entre os mutantes sobreviventes examinados? Serão usadas as frequências das categorias de anotação e a concordância entre avaliadores.
     \item \textbf{Q4.} Qual é o custo de executar o procedimento no recorte avaliado? Serão usados os tempos da linha de base, da sessão de mutação e por mutante, além da frequência de execuções com tempo limite.
 \end{itemize}
 
 A Q1 mede a detecção de alterações artificiais. A Q2 caracteriza o alcance dos testes, a Q3 investiga por que certas alterações sobreviveram e a Q4 informa o esforço para realizar a avaliação. Em conjunto, essas respostas permitem descrever como a eficácia foi avaliada e em que condições os resultados se aplicam.
 
-\subsubsection{Indicador de mutação (Q1)}
+\subsubsection{escore de mutação (Q1)}
 Em cada recorte, sejam $M$ os mutantes mortos, $S$ os sobreviventes, $T$ aqueles cuja execução atingiu o tempo limite, $I$ os inválidos ou inconclusivos por falha de execução e $E$ os sobreviventes confirmados como equivalentes. A unidade de contagem é o mutante. Os estados são obtidos da sessão do Cosmic Ray e tratados conforme a Seção~\ref{sec:dados_coletados}. As medidas são
 \[
     IM_{\mathrm{bruto}} = 100\,\frac{M}{M+S},
@@ -63,6 +57,9 @@ A frequência relativa de cada categoria $c$ será calculada por$100\,a_c/a$, em
 \subsubsection{Tempo e tempos limite (Q4)}
 Cada duração será a diferença entre o instante de término e o de início, em segundos, medidos no ambiente de execução. Serão registradas a mediana das execuções válidas da linha de base, a duração total da sessão e, quando houver registro por mutante, a mediana das durações individuais. Os dados virão dos logs de execução e dos registros da sessão. A proporção de tempos limite será $100\,T/(M+S+T+I)$, com denominador não nulo, e indicará a incidência desse resultado entre os casos processados. O tempo da sessão inclui o custo operacional da execução.
 
+\subsubsection{Validade das medidas}
+\citeonline{just2014} encontraram associação entre detecção de mutantes e detecção de defeitos reais em projetos Java. A equivalência dessa relação para as aplicações web em Python, com os operadores e o recorte deste estudo, não foi demonstrada. O indicador mede a detecção das alterações artificiais produzidas pelas cinco famílias configuradas no Cosmic Ray. O UOI será restrito à inserção de \texttt{not} e o SBR à remoção de corpos de cláusulas reconhecidos pelo operador local. As alterações em código não coberto continuam elegíveis e suas possíveis sobrevivências são consideradas na interpretação. A amostragem, quando necessária, produzirá uma estimativa para o quadro definido. A eficácia da suíte envolve alcance e capacidade de detectar alterações. A cobertura complementa o indicador de mutação ao descrever o alcance dos testes, em consonância com \citeonline{inozemtseva2013}. As consequências são discutidas na Seção~\ref{subsec:ameacas-validade}.
+
 \subsubsection{Fonte de Dados}
 \label{subsec:fontes-dados-gqm}
 
@@ -71,14 +68,13 @@ Os dados de mutação serão obtidos das sessões do Cosmic Ray, armazenadas em 
 Para a Q2, será usado o relatório JSON do Coverage.py, gerado sobre o código original com medição de ramos e o mesmo conjunto de testes empregado na mutação. O relatório fornecerá as contagens de linhas executáveis e cobertas e de saídas de ramos possíveis e exercitadas. Para a Q3, a fonte será o registro conjunto da análise dos sobreviventes, com a categoria final e a justificativa de cada classificação. Esse registro também fornecerá os casos de equivalência confirmada usados no indicador ajustado da Q1.
 
 \subsection{Trabalhos Relacionados}
-\label{subsec:trabalhos-relacionados-msr}
+\label{*subsec:trabalhos-relacionados-msr*}
 
-% Observação 07 do orientador.
-\todo[inline, color=pink]{Faltou uma subseção com os principais trabalhos relacionados ao de vocês.}
-% Ajuste 07. Estudos mais próximos quanto ao domínio web, à medida e à ferramenta Python.
 \citeonline{yandrapally2021} aplicaram mutação para avaliar testes de ponta a ponta de aplicações web. O estudo aproxima-se deste trabalho pelo domínio e pela avaliação de suítes existentes. Aqui, a intervenção incidirá nos módulos Python selecionados e a análise será delimitada pelos testes executados sobre esses módulos.
 
-\citeonline{just2014} investigaram a relação entre detecção de mutantes e de defeitos reais em projetos Java. \citeonline{inozemtseva2013} examinaram a relação entre cobertura e eficácia considerando também o tamanho das suítes. Esses estudos motivam a interpretação conjunta das duas medidas. No ecossistema Python, \citeonline{guerino2024} compararam ferramentas de mutação. A escolha operacional do Cosmic Ray neste trabalho considera a possibilidade de configurar a execução, preservar a sessão e estender operadores, com a viabilidade verificada de forma preliminar no piloto.
+\citeonline{just2014} investigaram a relação entre detecção de mutantes e de defeitos reais em projetos Java. \citeonline{inozemtseva2013} examinaram a relação entre cobertura e eficácia considerando também o tamanho das suítes. Esses estudos motivam a interpretação conjunta das duas medidas. \citeonline{alenezi2016} avaliaram a eficácia das suítes de testes de seis aplicações Java de código aberto e observaram que a cobertura de mutação variou de 0,01\% a 77\%. O número de aplicações analisadas nesse estudo serviu de referência para a definição de seis repositórios neste trabalho.
+
+No ecossistema Python, \citeonline{guerino2024} compararam ferramentas de mutação. A escolha operacional do Cosmic Ray neste trabalho considera a possibilidade de configurar a execução, preservar a sessão e estender operadores, com a viabilidade verificada de forma preliminar no piloto.
 
 \section{Unidade de Análise e Unidade de Observação}
 \label{sec:unidade-analise}
@@ -214,16 +210,19 @@ A versão final registrará os operadores habilitados e a versão da ferramenta.
 \subsection{Amostragem}
 \label{subsec:amostragem}
 
-\paragraph{Módulos e testes.}
-Os módulos serão escolhidos intencionalmente antes da mutação, pela relevância funcional, existência de testes associados e viabilidade do ambiente. Para cada módulo, serão registrados os testes escolhidos, a regra de associação e a justificativa. A escolha dará prioridade à lógica da aplicação que possa ser exercitada por testes existentes. A Seção~\ref{sec:dados_coletados} define as exclusões de arquivos. Os candidatos a mutante serão enumerados nos módulos do recorte e filtrados pelas famílias habilitadas. O inventário resultante constitui o quadro amostral. A cobertura será medida em execução separada e não determinará a inclusão de candidatos no inventário.
+\subsubsection{Módulos e testes}
 
-\paragraph{Amostra de mutantes.}
+Em cada repositório, os módulos a serem submetidos à mutação serão selecionados com base na frequência de alterações dos arquivos Python que os compõem. O histórico de commits até a versão fixada para o estudo será analisado com o PyDriller\footnote{\url{https://pydriller.readthedocs.io/}}. Para cada arquivo, será contabilizado o número de commits em que ele foi alterado, contando-se cada commit uma única vez por arquivo. Após a aplicação das exclusões definidas na Seção~\ref{sec:dados_coletados}, os arquivos serão ordenados em ordem decrescente por essa contagem. A seleção seguirá essa ordem, considerando a existência de testes associados e a viabilidade de executá-los no ambiente preparado. Quando um arquivo mais bem posicionado for preterido, o motivo será registrado.
+
+Para cada módulo selecionado, serão registrados os arquivos que o compõem, suas contagens de commits, os testes selecionados e a regra usada para associá-los ao módulo. Os candidatos a mutante serão enumerados nos módulos selecionados e filtrados pelas famílias de operadores habilitadas. O inventário resultante constitui o quadro amostral. A cobertura será medida em execução separada e não determinará a inclusão de candidatos no inventário.
+
+\subsubsection{Amostra de mutantes}
 Se o custo previsto couber no orçamento, serão executados todos os candidatos do recorte. Caso seja necessário amostrar, será usada seleção aleatória sem reposição por estratos de módulo e família de operador, com semente registrada e identificação dos casos sorteados. No piloto do SearXNG, a saída do script registrou 174 candidatos AOR, 14 LCR, 125 ROR, 49 SBR e 40 UOI após a filtragem, com o sorteio de cinco por família em um único módulo e semente 42. Esses totais descrevem o inventário e o sorteio do piloto. A cota da execução definitiva será fixada após a medição piloto. Para cada estrato serão registrados $N_h$, $n_h$ e a fração $n_h/N_h$, além dos casos filtrados e dos não selecionados.
 
-\paragraph{Regra de decisão.}
+\subsubsection{Regra de decisão}
 O orçamento por projeto será fixado antes da execução definitiva. A projeção de custo usará o número de candidatos em cada estrato, a duração média por mutante observada no piloto e o tempo de preparação e inicialização da sessão. Se a projeção de custo o exceder, a primeira redução incidirá nos módulos de menor prioridade, preservando a justificativa do recorte. Se o custo continuar acima do orçamento, será reduzida a cota de mutantes por estrato, mantendo representação nos estratos não vazios do recorte final. Se nem esse mínimo couber, será necessário rever o recorte ou o orçamento e registrar a decisão antes de iniciar a rodada definitiva. Módulos, testes, operadores, limites de tempo, critérios de amostragem e semente serão congelados nessa etapa. A interpretação do indicador seguirá a Seção~\ref{subsec:gqm-msr}.
 
-\paragraph{Sobreviventes para anotação.}
+\subsubsection{Sobreviventes para anotação}
 Se o volume permitir, todos os sobreviventes serão revisados. Caso contrário, será sorteada uma amostra sem reposição por projeto e família de operador, com orçamento de anotação definido a partir do tempo de revisão observado no piloto. As cotas serão distribuídas proporcionalmente ao tamanho dos estratos com representação mínima de um caso, quando viável. Se o orçamento não permitir cobrir todos os estratos, serão informados os estratos sem anotação e o alcance da análise. Serão registrados a semente, os totais por estrato, as cotas e os casos revisados.
 
 \subsection{Execução e Controle de Custo}
@@ -258,14 +257,6 @@ O tempo limite por mutante será configurado em segundos no TOML, a partir das d
 \section{Tratamento dos Dados Coletados}
 \label{sec:dados_coletados}
 
-% Observação 20 do orientador.
-\todo[inline, color=pink]{As etapas de tratamento dos dados estão espalhadas e incompletas. Criei esta subseção para tratar isso. }
-% Observação 21 do orientador.
-\todo[inline, color=pink]{Pontos a serem tratados:
-(1) antes da mutação, quais arquivos ficam fora dos alvos (testes, código gerado, migrações) e o critério para tratar testes instáveis, incluindo o número de execuções repetidas da linha de base; 
-(2) depois da mutação, como os relatórios brutos são convertidos para um formato único e como se tratam mutantes inválidos, com tempo limite e duplicados; 
-(3) as verificações de consistência dos números (por exemplo, gerados = mortos + sobreviventes + tempo limite + inválidos). As regras já escritas em outras seções devem apontar para esta subseção, sem repetí-las aqui.}
-% Ajustes 20 e 21. Preparação anterior à mutação, tratamento posterior e conferência das somas.
 Antes da mutação, serão excluídos dos alvos arquivos de teste, \textit{fixtures}, migrações e código gerado. Cada linha de base será executada ao menos duas vezes, no mesmo ambiente, com o mesmo comando e sobre o código original. Serão preservados o relatório, o código de saída e as contagens de testes coletados, aprovados, reprovados e ignorados, conforme o executor. Diferenças entre repetições serão investigadas. Se um teste continuar instável e puder ser isolado, sua exclusão será identificada e justificada. O recorte ajustado será usado em todas as medições e a linha de base será repetida. Um recorte cuja linha de base falhe por motivo ainda não esclarecido ficará fora do cálculo. A impossibilidade de repetir a linha de base será registrada como limitação.
 
 Depois da mutação, os arquivos brutos serão preservados e convertidos em um CSV com um registro por caso, indexado por projeto, SHA, sessão e identificador do mutante. Serão preservados os campos \path{worker_outcome} e \path{test_outcome} da exportação do Cosmic Ray, além da categoria padronizada. A falha atribuível ao código mutado será registrada como morte. Um teste que passe com a alteração aplicada dará origem à categoria sobrevivente. Resultados de término por tempo limite serão mantidos em categoria própria. Mutações com resultado \texttt{incompetent} e falhas de preparação sem evidência de detecção serão classificadas como inválidas. Se o log identificar que o processamento terminou por tempo limite, será usada a categoria correspondente, ainda que a ferramenta registre o mesmo caso como \texttt{incompetent}. Em casos duvidosos, serão inspecionados os logs, preservando-se o estado originalmente informado pelo Cosmic Ray. Reimportações da mesma sessão serão deduplicadas pelo identificador. Alterações idênticas em um mesmo alvo e SHA, geradas por operadores ou posições distintos, serão sinalizadas e preservadas na análise por operador, permitindo identificar sua incidência nos totais.
@@ -274,17 +265,6 @@ A consistência será verificada em cada estágio a partir dos inventários expo
 
 \subsection{Classificação dos Mutantes Sobreviventes}
 \label{subsec:classificacao-sobreviventes}
-
-% Observação 22 do orientador.
-\todo[inline, color=pink]{Sobre a anotação manual. A classificação dos sobreviventes está prevista com dois avaliadores  e kappa de Cohen, mas o procedimento está incompleto. Criem uma subseção própria aqui.
-Pontos a serem tratados:
-(1) sobre você no papel e viés de vocês como avaliadores. Como vocês não tem experiência com testes de mutação, isso também precisa ser registrado como ameaça à validade.;
-(2) definições mutuamente exclusivas das categorias. Hoje "difícil de detectar" e "inadequação da suíte" se sobrepõem. A regra para decidir equivalência, o que o avaliador vê e a calibração em amostra no piloto;
-(3) a avaliação da concordância. Estabelecer o limiar aceitável, o que fazer se for baixo, quem resolve as divergências e o relato também da concordância percentual; }
-% Observação 23 do orientador.
-\todo[color=yellow, size=\tiny]{Como se garante a independência sendo que vocês mesmos são os avaliadores?}
-% Ajustes 22 e 23. Regras exclusivas, pacote de evidências, calibração, independência e concordância.
-Os dois autores farão a anotação. Ambos estão em formação na aplicação de testes de mutação e participaram do desenho do estudo, o que pode favorecer interpretações semelhantes. A independência será preservada no julgamento inicial de cada caso. Cada autor receberá o mesmo pacote de evidências, preencherá sua própria ficha e registrará a justificativa antes de acessar a avaliação do outro. O pacote incluirá o código e o \textit{diff}, os testes do recorte, a localização do mutante, o resultado da execução e, quando disponível, cobertura por contexto para identificar quais testes alcançaram a região. A inspeção de cobertura indica alcance, enquanto o efeito da alteração e a adequação das verificações exigem análise do código e dos testes.
 
 A decisão seguirá a ordem abaixo, com uma categoria por sobrevivente:
 \begin{enumerate}
@@ -304,18 +284,6 @@ Os resultados serão apresentados descritivamente por aplicação, por família 
 \subsection{Ameaças à Validade}
 \label{subsec:ameacas-validade}
 
-% Observação 24 do orientador.
-\todo[inline, color=pink]{Criem uma subseção específica para as ameaças à validade.}
-% Observação 25 do orientador.
-\todo[inline, color=pink]{
-Ameaças que ainda precisam ser tratadas:
-(1) viés de sobrevivência na seleção (só entram projetos cujos testes passam e que a ferramenta consegue mutar);
-(2) --coverage infla o escore ao excluir código não coberto;
-(3) COI/SDL no lugar de UOI/SBR muda a medida;
-(4) defeitos da ferramenta, como o do unittest no 0.6.1;
-(5) seleção de módulos pelos autores e instantâneo de um único commit;
-(6) viés dos anotadores, que são os próprios autores;}
-% Ajustes 24 e 25. Ameaças por categoria, atualizadas para a ferramenta e o desenho adotados.
 \begin{itemize}
     \item \textbf{Externa.} O estudo usará seis aplicações Python de uma única plataforma, em uma revisão por projeto. A busca por metadados do GitHub pode omitir aplicações elegíveis. O requisito de linha de base aprovada e de compatibilidade técnica favorece projetos com ambientes e suítes mais fáceis de reproduzir. Serão registrados os limites da busca e os motivos das exclusões. A variedade de tamanho e domínio amplia os contextos observados sem alterar o caráter intencional da seleção.
     \item \textbf{De construto.} A capacidade de detectar alterações artificiais é condicionada pelo recorte de módulos e testes e pela implementação dos operadores. As implicações da evidência disponível em Java, do UOI e SBR adotados, da política de cobertura e da amostragem estão descritas na Seção~\ref{subsec:gqm-msr}.
