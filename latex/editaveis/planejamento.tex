@@ -58,8 +58,6 @@ $T$ e $I$ são reportados à parte, uma vez que esses resultados não estabelece
 
 Para resumir os resultados dos módulos avaliados em cada projeto, os mutantes serão agrupados por arquivo Python e família de operadores. Cada grupo $h$ terá $N_h$ candidatos e $n_h$ mutantes sorteados. Sortear cinco mutantes de um grupo de 100 representa uma parcela menor do que sortear cinco de um grupo de dez. Por isso, cada mutante sorteado receberá o peso $w_h=N_h/n_h$.
 
-\textcolor{red}{Ashong et al. (2025) para justificar o sorteio estratificado antes da execução e Yandrapally e Mesbah (2021) como exemplo de limite em aplicações web. Para a classificação manual, usarda pra usar Lin et al. como precedente de inspeção parcial e Yao et al. como referência para a decisão de equivalência.}
-
 O indicador bruto do recorte será estimado por
 \[
     \widehat{IM}_{\mathrm{bruto}}
@@ -78,8 +76,12 @@ A frequência relativa de cada categoria $c$ será calculada por$100\,a_c/a$, em
 \subsubsection{Tempo e tempos limite (Q4)}
 Cada duração será a diferença entre o instante de término e o de início, em segundos, medidos no ambiente de execução. Serão registradas a mediana das execuções válidas da linha de base, a duração total da sessão e, quando houver registro por mutante, a mediana das durações individuais. Os dados virão dos logs de execução e dos registros da sessão. A proporção de tempos limite será $100\,T/(M+S+T+I)$, com denominador não nulo, e indicará a incidência desse resultado entre os casos processados. O tempo da sessão inclui o custo operacional da execução.
 
-\subsubsection{Validade das medidas.}
-\citeonline{just2014} encontraram associação entre detecção de mutantes e detecção de defeitos reais em projetos Java. A equivalência dessa relação para as aplicações web em Python, com os operadores e o recorte deste estudo, não foi demonstrada. O indicador mede a detecção das alterações artificiais produzidas pelas cinco famílias configuradas no Cosmic Ray. O UOI será restrito à inserção de \texttt{not} e o SBR à remoção de corpos de cláusulas reconhecidos pelo operador local. COI e SDL, discutidos para o MutPy, ficaram fora do protocolo definitivo. A linha de base instrumentada fornecerá cobertura. O estudo não usará o filtro \verb|--coverage| do MutPy. Assim, as alterações em código não coberto continuam elegíveis e suas possíveis sobrevivências são consideradas na interpretação. A amostragem, quando necessária, produzirá uma estimativa para o quadro definido. A eficácia da suíte envolve alcance e capacidade de detectar alterações. A cobertura complementa o indicador de mutação ao descrever o alcance dos testes, em consonância com \citeonline{inozemtseva2014}. As consequências são discutidas na Seção~\ref{subsec:ameacas-validade}.
+\subsubsection{Fonte de Dados}
+\label{subsec:fontes-dados-gqm}
+
+Os dados de mutação serão obtidos das sessões do Cosmic Ray, armazenadas em SQLite e exportadas em JSON Lines com o comando \texttt{cosmic-ray dump}. Para a Q1, serão usados o inventário de candidatos após a filtragem, o registro dos mutantes sorteados e os resultados das execuções por arquivo e família de operadores. Para a Q4, os tempos da linha de base e da sessão serão registrados nos logs de execução. A duração por mutante será coletada quando estiver disponível, e os casos que atingirem o tempo limite serão identificados nos resultados da sessão e nos logs correspondentes.
+
+Para a Q2, será usado o relatório JSON do Coverage.py, gerado sobre o código original com medição de ramos e o mesmo conjunto de testes empregado na mutação. O relatório fornecerá as contagens de linhas executáveis e cobertas e de saídas de ramos possíveis e exercitadas. Para a Q3, a fonte será o registro conjunto da análise dos sobreviventes, com a categoria final e a justificativa de cada classificação. Esse registro também fornecerá os casos de equivalência confirmada usados no indicador ajustado da Q1.
 
 \subsection{Trabalhos Relacionados}
 \label{subsec:trabalhos-relacionados-msr}
