@@ -36,18 +36,18 @@ Pontos a serem tratados:
 % Ajustes 04 a 06. GQM, fórmulas, fontes, estimativa estratificada e validade das medidas após a adoção do Cosmic Ray.
 A abordagem \textit{Goal, Question, Metric} (GQM) vincula o objetivo do estudo às questões específicas e às medidas usadas para respondê-las.\footnote{Basili, Caldiera e Rombach. \textit{Goal Question Metric Approach}. Encyclopedia of Software Engineering, 1994, p.~528--532. \url{https://www.cs.umd.edu/~basili/publications/technical/T89.pdf}.}
 
-\textbf{Objetivo.} Analisar as suítes automatizadas de aplicações web de código aberto em Python, com a finalidade de avaliar sua eficácia na detecção de alterações artificiais, do ponto de vista de quem avalia e mantém essas suítes. A questão geral é como avaliar a eficácia de uma suíte de testes automatizados na detecção de defeitos de aplicações web por meio de testes de mutação.
+\textbf{Objetivo:} Analisar as suítes automatizadas de aplicações web de código aberto em Python, com a finalidade de avaliar sua eficácia na detecção de alterações artificiais, do ponto de vista de quem avalia e mantém essas suítes. A questão geral é como avaliar a eficácia de uma suíte de testes automatizados na detecção de defeitos de aplicações web por meio de testes de mutação.
 
-\begin{enumerate}
+\begin{itemize}
     \item \textbf{Q1.} Que proporção dos mutantes é detectada e como ela varia entre projetos, famílias de operadores e módulos? Serão usados os números de mutantes por estado e o indicador de mutação bruto e ajustado.
     \item \textbf{Q2.} Qual é o alcance dos testes nos módulos avaliados e como a cobertura se relaciona com o indicador de mutação? Serão usadas as coberturas de linhas e de ramos, confrontadas de forma descritiva com os resultados da Q1.
     \item \textbf{Q3.} Que fatores são identificados entre os mutantes sobreviventes examinados? Serão usadas as frequências das categorias de anotação e a concordância entre avaliadores.
     \item \textbf{Q4.} Qual é o custo de executar o procedimento no recorte avaliado? Serão usados os tempos da linha de base, da sessão de mutação e por mutante, além da frequência de execuções com tempo limite.
-\end{enumerate}
+\end{itemize}
 
 A Q1 mede a detecção de alterações artificiais. A Q2 caracteriza o alcance dos testes, a Q3 investiga por que certas alterações sobreviveram e a Q4 informa o esforço para realizar a avaliação. Em conjunto, essas respostas permitem descrever como a eficácia foi avaliada e em que condições os resultados se aplicam.
 
-\paragraph{Indicador de mutação (Q1).}
+\subsubsection{Indicador de mutação (Q1)}
 Em cada recorte, sejam $M$ os mutantes mortos, $S$ os sobreviventes, $T$ aqueles cuja execução atingiu o tempo limite, $I$ os inválidos ou inconclusivos por falha de execução e $E$ os sobreviventes confirmados como equivalentes. A unidade de contagem é o mutante. Os estados são obtidos da sessão do Cosmic Ray e tratados conforme a Seção~\ref{sec:dados_coletados}. As medidas são
 \[
     IM_{\mathrm{bruto}} = 100\,\frac{M}{M+S},
@@ -56,23 +56,27 @@ Em cada recorte, sejam $M$ os mutantes mortos, $S$ os sobreviventes, $T$ aqueles
 \]
 $T$ e $I$ são reportados à parte, uma vez que esses resultados não estabelecem detecção ou sobrevivência. Mutantes filtrados, não sorteados ou pendentes ficam fora das duas expressões. Um denominador igual a zero torna o indicador indefinido. O indicador ajustado será calculado no recorte em que todos os sobreviventes tiverem sido revisados. Ele desconta apenas os equivalentes confirmados, e os casos indeterminados serão reportados. Quando apenas uma amostra de sobreviventes for anotada, serão reportadas as proporções por categoria na amostra conforme a Q3.
 
-As fórmulas serão aplicadas por projeto, família de operadores e módulo. Em recortes com taxas de amostragem diferentes, a agregação de projeto usará estratos $h$ definidos pela combinação de módulo e família. A partir do inventário do Cosmic Ray, $N_h$ é o total de candidatos do estrato e $n_h$ é o número sorteado. As contagens serão ponderadas por $w_h=N_h/n_h$, para estratos com $n_h>0$. O indicador bruto do projeto será estimado por
+Para resumir os resultados dos módulos avaliados em cada projeto, os mutantes serão agrupados por arquivo Python e família de operadores. Cada grupo $h$ terá $N_h$ candidatos e $n_h$ mutantes sorteados. Sortear cinco mutantes de um grupo de 100 representa uma parcela menor do que sortear cinco de um grupo de dez. Por isso, cada mutante sorteado receberá o peso $w_h=N_h/n_h$.
+
+\textcolor{red}{Ashong et al. (2025) para justificar o sorteio estratificado antes da execução e Yandrapally e Mesbah (2021) como exemplo de limite em aplicações web. Para a classificação manual, usarda pra usar Lin et al. como precedente de inspeção parcial e Yao et al. como referência para a decisão de equivalência.}
+
+O indicador bruto do recorte será estimado por
 \[
     \widehat{IM}_{\mathrm{bruto}}
     =100\,\frac{\sum_h w_h M_h}{\sum_h w_h(M_h+S_h)} .
 \]
-No ajuste por equivalência, o termo $E_h$ será subtraído no denominador com o mesmo peso, sob a condição de revisão integral dos sobreviventes observados. Em censos, $w_h=1$. A estimativa pressupõe que a execução dos casos sorteados tenha sido encerrada e que os estratos do recorte tenham sido representados. O resultado será apresentado com as cotas e as contagens de cada estrato, sem atribuir a todo o projeto o desempenho de módulos fora do recorte.
+No indicador ajustado, os equivalentes confirmados ($E_h$) serão descontados do denominador com o mesmo peso, desde que todos os sobreviventes observados tenham sido revisados. A estimativa requer sorteio em todos os grupos do recorte e se refere aos arquivos avaliados. Os totais de candidatos e sorteados serão informados por grupo.
 
-\paragraph{Cobertura (Q2).}
+\subsubsection{Cobertura (Q2)}
 O Coverage.py será executado sobre o código original, com medição de ramos habilitada e o mesmo conjunto de testes empregado para a mutação. Do relatório JSON, serão extraídos, para os módulos-alvo, os totais de linhas executáveis e cobertas e de saídas de ramos possíveis e exercitadas. A cobertura de linhas será $100\,L_c/L_e$ e a de ramos, $100\,R_c/R_p$, em que $L_c$ e $L_e$ são as linhas cobertas e executáveis e $R_c$ e $R_p$ são as saídas exercitadas e possíveis. Medidas com denominador nulo serão indicadas como não aplicáveis. As coberturas contextualizam a exposição dos testes aos módulos avaliados.\footnote{Documentação do Coverage.py sobre cobertura de ramos em \url{https://coverage.readthedocs.io/en/latest/branch.html}.}
 
-\paragraph{Categorias de sobrevivência e concordância (Q3).}
+\subsubsection{Categorias de sobrevivência e concordância (Q3)}
 A frequência relativa de cada categoria $c$ será $100\,a_c/a$, em que $a_c$ é o número de sobreviventes anotados na categoria e $a$ é o total anotado no grupo informado, incluindo indeterminados. As fichas de anotação são a fonte das contagens. Em amostra estratificada, serão reportados o tamanho dos estratos e as proporções dentro de cada estrato. Para a concordância inicial, serão informados a concordância percentual $100\,p_o$ e o coeficiente $\kappa=(p_o-p_e)/(1-p_e)$, em que $p_o$ é a proporção de concordância observada e $p_e$ é a concordância esperada pelas proporções marginais das categorias. Quando $p_e=1$, $\kappa$ será reportado como indefinido. A concordância caracteriza a consistência das decisões independentes, conforme a Seção~\ref{subsec:classificacao-sobreviventes}.
 
-\paragraph{Tempo e tempos limite (Q4).}
+\subsubsection{Tempo e tempos limite (Q4)}
 Cada duração será a diferença entre o instante de término e o de início, em segundos, medidos no ambiente de execução. Serão registradas a mediana das execuções válidas da linha de base, a duração total da sessão e, quando houver registro por mutante, a mediana das durações individuais. Os dados virão dos logs de execução e dos registros da sessão. A proporção de tempos limite será $100\,T/(M+S+T+I)$, com denominador não nulo, e indicará a incidência desse resultado entre os casos processados. O tempo da sessão inclui o custo operacional da execução.
 
-\paragraph{Validade das medidas.}
+\subsubsection{Validade das medidas.}
 \citeonline{just2014} encontraram associação entre detecção de mutantes e detecção de defeitos reais em projetos Java. A equivalência dessa relação para as aplicações web em Python, com os operadores e o recorte deste estudo, não foi demonstrada. O indicador mede a detecção das alterações artificiais produzidas pelas cinco famílias configuradas no Cosmic Ray. O UOI será restrito à inserção de \texttt{not} e o SBR à remoção de corpos de cláusulas reconhecidos pelo operador local. COI e SDL, discutidos para o MutPy, ficaram fora do protocolo definitivo. A linha de base instrumentada fornecerá cobertura. O estudo não usará o filtro \verb|--coverage| do MutPy. Assim, as alterações em código não coberto continuam elegíveis e suas possíveis sobrevivências são consideradas na interpretação. A amostragem, quando necessária, produzirá uma estimativa para o quadro definido. A eficácia da suíte envolve alcance e capacidade de detectar alterações. A cobertura complementa o indicador de mutação ao descrever o alcance dos testes, em consonância com \citeonline{inozemtseva2014}. As consequências são discutidas na Seção~\ref{subsec:ameacas-validade}.
 
 \subsection{Trabalhos Relacionados}
