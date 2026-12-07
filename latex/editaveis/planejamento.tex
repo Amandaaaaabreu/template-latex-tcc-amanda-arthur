@@ -1,13 +1,6 @@
 \chapter{Planejamento da Mineração de Repositórios}
 \label{cap:planejamento-tcc2}
 
-% Observação 01 do orientador.
-\todo[inline, color=pink]{Eu substituí o termo RSL por REL, em todo o capítulo. Lembrem-se: vocês não fizeram a revisão sistemática da literatura.}
-% Observação 02 do orientador.
-\todo[inline, color=pink]{Escrever um parágrafo com a Justificativa do por que o método MR é adequado para a observação do problema da pesquisa de vocês.}
-% Observação 03 do orientador.
-\todo[inline, color=pink]{Assim como eu já havia feito nas correções do cap.  1 e 2, eu utilizei a tradução da mutation score como escore de mutação, em função do estrangeirismo. Nas correções dos caps. 1 e 2 eu utilizei indicador de mutação. Por favor, acertem isso nos caps anteriores, para manter a consistência.}
-% Ajustes 01 a 03. Mantivemos REL e adotamos indicador de mutação, conforme o cronograma. A uniformização nos capítulos anteriores fica fora deste arquivo.
 Este capítulo apresenta o planejamento da segunda etapa da monografia, conforme o cronograma da Figura~\ref{fig:cronograma-etapa2}. O estudo parte de aplicações web de código aberto e examina a capacidade de suas suítes automatizadas de detectar alterações introduzidas no código Python. O planejamento segue as etapas propostas por \citeonline{vidoni2022}, considera as orientações de \citeonline{acmsigsoft} e utiliza os resultados da REL (Capítulo~\ref{cap:revisao-literatura}).
 
 A mineração de repositórios é adequada ao problema porque permite obter o código da aplicação e os testes mantidos pelo projeto em uma mesma revisão. Isso dá acesso a suítes já utilizadas em projetos reais e permite vincular os resultados à versão avaliada. A extração dos artefatos dos repositórios fornece a entrada do estudo. A execução automatizada dos testes de mutação produz os dados que serão analisados quantitativamente \cite{acmsigsoft,vidoni2022}.
@@ -20,21 +13,15 @@ Na segunda etapa, serão selecionadas seis aplicações, preparados os respectiv
 \subsection{Objetivo, Questões e Métricas}
 \label{subsec:gqm-msr}
 
-% Observação 04 do orientador.
-\todo[inline, color=pink]{Faltou a subseção com o GQM do estudo de mineração de repositórios, as questões específicas derivadas da principal com as respectivas métricas, além da explicação de que responder às questões específicas permitirá responder à questão geral. Verifiquem essa estrutura naqueles tccs que enviei a vocês no início do semestre.}
-% Observação 05 do orientador.
-\todo[inline, color=pink]{Ainda nessa nova subseção do gqm, expliquem melhor as medidas. Elas não estão definidas por completo: medida, fórmula, fonte do dado, questão que responde e justificativa.
-Pontos a serem tratados:
- (1) a fórmula do escore de mutação com todos os termos, pois o texto usa $E = 0$ sem redefinir $E$, e os estados (mortos, sobreviventes, tempo limite, inválidos) que entram no numerador e no denominador, conforme o tratamento do MutPy; 
- (2) as variantes do escore (bruto, ajustado pela equivalência, por operador e por módulo) e a regra de agregação por projeto quando as taxas de amostragem diferem; 
- (3) as medidas secundárias (cobertura de linhas e de ramos com a ferramenta usada, tempo de execução e concordância entre avaliadores);}
+
+
 % Observação 06 do orientador.
 \todo[inline, color=pink]{Ainda na subseção do GQM, depois de definir as medidas, tratem a validade delas em um parágrafo final:
  (1) citem evidência específica que a validade para Python e aplicações web também é demonstrada ou declarem que não está demonstrado e tratem como limitação, já que vocês de citam \citeonline{just2014} que é em Java. 
  (2) declarem e justifiquem os desvios em relação à medida validada, que alteram o significado do escore: o subconjunto de operadores, as aproximações COI e SDL no lugar de UOI e SBR, o filtro \texttt{--coverage} e a amostragem de mutantes; 
- (3) reconhecer que a eficácia da suíte é multidimensional e que a cobertura complementa o escore, sem substituí-lo, relacionando com \citeonline{inozemtseva2014}. As consequências desses limites devem ser tratadas nas ameaças à validade de construto, apenas com referência cruzada, sem repetir o argumento.}
+ (3) reconhecer que a eficácia da suíte é multidimensional e que a cobertura complementa o escore, sem substituí-lo, relacionando com \citeonline{inozemtseva2013}. As consequências desses limites devem ser tratadas nas ameaças à validade de construto, apenas com referência cruzada, sem repetir o argumento.}
 % Ajustes 04 a 06. GQM, fórmulas, fontes, estimativa estratificada e validade das medidas após a adoção do Cosmic Ray.
-A abordagem \textit{Goal, Question, Metric} (GQM) vincula o objetivo do estudo às questões específicas e às medidas usadas para respondê-las.\footnote{Basili, Caldiera e Rombach. \textit{Goal Question Metric Approach}. Encyclopedia of Software Engineering, 1994, p.~528--532. \url{https://www.cs.umd.edu/~basili/publications/technical/T89.pdf}.}
+A abordagem \textit{Goal, Question, Metric} (GQM) vincula o objetivo do estudo às questões específicas e às medidas usadas para respondê-las \cite{basili1994}.
 
 \textbf{Objetivo:} Analisar as suítes automatizadas de aplicações web de código aberto em Python, com a finalidade de avaliar sua eficácia na detecção de alterações artificiais, do ponto de vista de quem avalia e mantém essas suítes. A questão geral é como avaliar a eficácia de uma suíte de testes automatizados na detecção de defeitos de aplicações web por meio de testes de mutação.
 
@@ -68,7 +55,7 @@ No indicador ajustado, os equivalentes confirmados ($E_h$) serão descontados do
 \subsubsection{Cobertura (Q2)}
 O Coverage.py será executado sobre o código original, com medição de ramos habilitada e o mesmo conjunto de testes empregado para a mutação. Do relatório JSON, serão extraídos, para os módulos-alvo, os totais de linhas executáveis e cobertas e de saídas de ramos possíveis e exercitadas. A cobertura de linhas será $100\,L_c/L_e$ e a de ramos, $100\,R_c/R_p$, em que $L_c$ e $L_e$ são as linhas cobertas e executáveis e $R_c$ e $R_p$ são as saídas exercitadas e possíveis. Medidas com denominador nulo serão indicadas como não aplicáveis. As coberturas contextualizam a exposição dos testes aos módulos avaliados.\footnote{Documentação do Coverage.py sobre cobertura de ramos em \url{https://coverage.readthedocs.io/en/latest/branch.html}.}
 
-\subsubsection{Categorias de sobrevivência e concordância (Q3)}
+\subsubsection{Categorias de sobrevivência (Q3)}
 Os sobreviventes selecionados serão analisados em conjunto pelos autores. Para cada mutante, será registrada a categoria final e a justificativa da classificação, conforme a Seção~\ref{subsec:classificacao-sobreviventes}. Quando as evidências forem insuficientes, o caso será registrado como indeterminado.
 
 A frequência relativa de cada categoria $c$ será calculada por$100\,a_c/a$, em que $a_c$ é o número de sobreviventes classificados nessa categoria e $a$ é o total analisado no grupo, incluindo os casos indeterminados. Se a análise for feita sobre uma amostra estratificada, serão informados, para cada estrato, o total de sobreviventes, o número de casos analisados e as proporções observadas por categoria.
@@ -91,7 +78,7 @@ Para a Q2, será usado o relatório JSON do Coverage.py, gerado sobre o código 
 % Ajuste 07. Estudos mais próximos quanto ao domínio web, à medida e à ferramenta Python.
 \citeonline{yandrapally2021} aplicaram mutação para avaliar testes de ponta a ponta de aplicações web. O estudo aproxima-se deste trabalho pelo domínio e pela avaliação de suítes existentes. Aqui, a intervenção incidirá nos módulos Python selecionados e a análise será delimitada pelos testes executados sobre esses módulos.
 
-\citeonline{just2014} investigaram a relação entre detecção de mutantes e de defeitos reais em projetos Java. \citeonline{inozemtseva2014} examinaram a relação entre cobertura e eficácia considerando também o tamanho das suítes. Esses estudos motivam a interpretação conjunta das duas medidas. No ecossistema Python, \citeonline{guerino2024} compararam ferramentas de mutação. A escolha operacional do Cosmic Ray neste trabalho considera a possibilidade de configurar a execução, preservar a sessão e estender operadores, com a viabilidade verificada de forma preliminar no piloto.
+\citeonline{just2014} investigaram a relação entre detecção de mutantes e de defeitos reais em projetos Java. \citeonline{inozemtseva2013} examinaram a relação entre cobertura e eficácia considerando também o tamanho das suítes. Esses estudos motivam a interpretação conjunta das duas medidas. No ecossistema Python, \citeonline{guerino2024} compararam ferramentas de mutação. A escolha operacional do Cosmic Ray neste trabalho considera a possibilidade de configurar a execução, preservar a sessão e estender operadores, com a viabilidade verificada de forma preliminar no piloto.
 
 \section{Unidade de Análise e Unidade de Observação}
 \label{sec:unidade-analise}
