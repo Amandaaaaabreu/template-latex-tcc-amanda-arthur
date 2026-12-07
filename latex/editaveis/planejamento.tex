@@ -83,34 +83,13 @@ Para a Q2, será usado o relatório JSON do Coverage.py, gerado sobre o código 
 \section{Unidade de Análise e Unidade de Observação}
 \label{sec:unidade-analise}
 
-% Observação 08 do orientador.
-\todo[inline, color=pink]{Criei essa subseção para a unidade de análise. Ela ficou subtratada na seção de seleção dos projetos. Confiram cuidadosamente no restante do texto se: a) a unidade de análise e a unidade de observação não ficou com definição duplicada, b) a definição/vocabulário de cada uma está clara e consistente. Ex: "aplicação", "projeto" e "suíte" de testes" são termos que aparecem em vários lugares; c) se as referências cruzadas estão corretas.}
-% Observação 09 do orientador.
-\todo[inline, color=pink]{Isso se fez neceário para distinguir unidade de análise de unidade de observação.
-A) Unidade de análise: aquilo sobre o que as conclusões falam. Para a pergunta de vocês, é a suíte de testes avaliada de cada aplicação (n = 6)
-B) unidade de observação: aquilo que é medido. Para a QP de vocês, são os mutantes gerados e classificados (n = 1.000+).
-}
-% Observação 10 do orientador.
-\todo[inline, color=pink]{O parágrafo afirma que o commit é fixo e que a suíte avaliada é um recorte. Isso precisa ficar coerente com a Seção "Decisões em Aberto" e com o registro de reprodutibilidade, que hoje o está pendente. Fica incoerente afirmar "commit fixo" na definição e deixar o registro como pendência sem prazo.}
 % Ajustes 08 a 10. Unidades únicas e revisão definitiva fixada na etapa prevista no cronograma.
 A \textbf{unidade de análise} é a suíte de testes avaliada de cada aplicação, entendida como o conjunto de testes efetivamente executado sobre o recorte de módulos do projeto. Estão previstas seis unidades de análise na segunda etapa. A revisão de cada projeto será fixada antes da execução definitiva e registrada conforme a Seção~\ref{sec:aquisicao_dados}. Quando a suíte for avaliada parcialmente, as conclusões serão limitadas ao recorte correspondente. A \textbf{unidade de observação} é cada mutante, com operador, módulo e resultado registrados. A unidade de anotação manual é cada sobrevivente examinado. Mutantes de um mesmo módulo ou projeto compartilham código e testes, de modo que o total de mutantes não amplia o número de unidades de análise.
 
 \section{Seleção dos Projetos}
 \label{sec:selecao-preparacao}
 
-% Observação 11 do orientador.
-\todo[inline, color=pink]{Justificar a escolha do GitHub como fonte de dados, com base em referências. Ele é só nomeado. Abordem os riscos da plataforma (forks, projetos pessoais, inativos (como o próprio MutPy)).}
-% Observação 12 do orientador.
-\todo[inline, color=pink]{Os critérios são justificados por analogia com outros artigos. Não há conexão direta com o problema em questão. Por que esses foram selecionados e não outros? Quantos candidatos, quantos descartados e por qual(is) critério(s)?. Qual foi a busca usada e a regra para chegar nestes seis projetos especificamente?}
-% Observação 13 do orientador.
-\todo[inline, color=pink]{O capítulo justifica os critérios com base em outros artigos, mas não mostra que eles foram validados, que é o que o método MR exige. Justificar não é validar: é preciso mostrar que, uma vez aplicados, esses  critérios selecionam o que pretendiam e que duas pessoas chegariam à mesma decisão.
-Sugestão para tratar este ponto:
-(1) operacionalizem cada critério com uma regra verificável, definindo o que significam "aplicação web", "atividade da comunidade" (commit, release ou issue, em qual janela), "suíte de testes" (limiar mínimo) e as linhas de código (o que entra na conta, medidas com ferramenta e no commit adotado);
-(2) reúnam em uma única lista todos os critérios de inclusão e exclusão, incluindo os que hoje aparecem só no texto, como descartar forks, duplicados e projetos inativos, e a verificação de execução e de compatibilidade com a ferramenta de mutação; 
-(3) descrevam como os critérios foram validados, por exemplo com a aplicação por dois avaliadores a uma amostra de candidatos, com a concordância medida e as divergências resolvidas; 
-(4) apresentem o funil de seleção, com o número de candidatos e os descartados por critério. Como a seleção já foi feita, a validação poderá ser em parte retrospectiva: relatem o que de fato foi feito e registrem como limitação, na seção de ameaças à validade, o que não puder ser validado.}
-% Ajustes 11 a 13. Fonte, busca, critérios, piloto de aplicação, composição da amostra e funil.
-O GitHub foi escolhido por disponibilizar os repositórios Git, testes versionados e registros datados de contribuição. Essas informações permitem obter os artefatos em uma revisão identificável e verificar a atividade dos projetos. A plataforma também reúne \textit{forks}, duplicatas, projetos pessoais e projetos inativos, cuja presença exige triagem \cite{vidoni2022}.\footnote{Kalliamvakou et al. \textit{The Promises and Perils of Mining GitHub}. MSR, 2014, p.~92--101. DOI: \url{https://doi.org/10.1145/2597073.2597074}.}
+O GitHub foi escolhido por disponibilizar os repositórios Git, testes versionados e registros datados de contribuição. Essas informações permitem obter os artefatos em uma revisão identificável e verificar a atividade dos projetos. A plataforma também reúne \textit{forks}, duplicatas, projetos pessoais e projetos inativos, cuja presença exige triagem \cite{vidoni2022}.
 
 Na primeira etapa, foram identificados manualmente os candidatos preliminares da Tabela~\ref{tab:projetos-selecionados}. A lista completa dos candidatos inicialmente considerados e os motivos das exclusões não estão integralmente documentados. A seleção definitiva está prevista para a segunda etapa, conforme a Figura~\ref{fig:cronograma-etapa2}. A meta de seis aplicações delimita o esforço de preparar ambientes, executar a mutação e revisar sobreviventes. A variação de domínios e tamanhos é desejável para abranger contextos distintos \cite{ashong2025b}.
 
@@ -128,7 +107,7 @@ Expressões:
     "web application" in:description,readme
     "web app" in:description,readme
 \end{verbatim}
-} \par O protocolo inicial prevê examinar até 15 resultados por consulta, na ordem de relevância retornada, e reunir esses resultados aos candidatos preliminares, com a origem de cada candidato registrada. A janela de atividade será aplicada na triagem, pois um projeto pode ter atividade em \textit{issues} ou \textit{pull requests} sem novos envios de código. Serão guardados as consultas, a data de corte, a ordem, o limite, as páginas examinadas e as respostas obtidas. Os tópicos auxiliam a recuperação, pois sua ausência pode ocorrer mesmo em projetos que usam o framework.\footnote{Documentação de busca de repositórios em \url{https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories}.}
+} \par O protocolo inicial prevê examinar até 30 resultados por consulta, na ordem de relevância retornada, e reunir esses resultados aos candidatos preliminares, com a origem de cada candidato registrada. A janela de atividade será aplicada na triagem, pois um projeto pode ter atividade em \textit{issues} ou \textit{pull requests} sem novos envios de código. Serão guardados as consultas, a data de corte, a ordem, o limite, as páginas examinadas e as respostas obtidas. Os tópicos auxiliam a recuperação, pois sua ausência pode ocorrer mesmo em projetos que usam o framework.\footnote{Documentação de busca de repositórios em \url{https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories}.}
 
 A triagem adotará as seguintes regras de inclusão, com exclusão quando o descumprimento for confirmado e registro de pendência quando a evidência for insuficiente:
 \begin{enumerate}
@@ -152,17 +131,6 @@ Antes de fechar a amostra do TCC 2, os dois autores aplicarão independentemente
 \section{Aquisição dos Dados}
 \label{sec:aquisicao_dados}
 
-% Observação 14 do orientador.
-\todo[inline, color=pink]{O capítulo registra a URL, o commit e a data, mas o próprio texto diz que o registro de reprodutibilidade "resta consolidar", e falta descrever como o código e os dados foram obtidos e preparados. Por isso, criei esta subseção.}
-% Observação 15 do orientador.
-\todo[inline, color=pink]{
-Pontos a serem tratados:
-(1) a obtenção do código, com o procedimento real (por exemplo, git clone manual), sem sugerir uso de API ou de ferramenta de mineração que não foi usada; 
-(2) a fixação da versão pelo SHA do commit de cada projeto, com a data e o critério de escolha, pois nome de branch não basta, e os repositórios recebem commits quase diariamente; 
-(3) o ambiente de execução, com sistema operacional, versão do Python, forma de instalar as dependências, executor de testes, serviços externos exigidos e o comando exato que roda a suíte; 
-(4) a verificação da linha de base, com o registro de que a suíte passa nesse ambiente, o número de testes e o tratamento de testes instáveis. Vejam se dá tempo de fazer isso. Caso não dê, registrem como limitação e descrevam o que foi feito para reduzir a ameaça à validade; 
-(5) o armazenamento dos dados derivados, com a versão da ferramenta de mutação e o local e o formato dos relatórios brutos. Sugiro uma tabela por projeto com URL, SHA, data, versão do Python, gerenciamento de dependências, executor de testes, serviços necessários, comando de execução e resultado da linha de base, além de um fluxo curto de passos. Evitem repetir aqui os critérios de seleção e confirmem que o commit analisado é o mesmo que foi registrado. Se possível, disponibilizem os scripts de aquisição como material suplementar.}
-% Ajustes 14 e 15. Aquisição do código, fixação do SHA, ambiente, linha de base e artefatos.
 O roteiro do piloto do SearXNG documenta a clonagem com \verb|git clone|. A revisão é obtida com \verb|git switch --detach| e o SHA correspondente. Na segunda etapa, o código será obtido em clones locais dos repositórios elegíveis. A consulta à API será usada, quando aplicável, para recuperar candidatos ou evidências de triagem. Para cada aplicação, a revisão definitiva será o commit da branch padrão identificado na preparação da execução final e que passar nas verificações de elegibilidade e linha de base. Caso seja necessário usar outra revisão, a razão e a evidência de compatibilidade serão registradas. O SHA completo, a data do commit e a data de aquisição serão armazenados. O SHA registrado será confrontado com a saída de \verb|git rev-parse HEAD| antes da linha de base e da sessão de mutação. Alterações locais necessárias serão registradas com as configurações.
 
 A Tabela~\ref{tab:registro-aquisicao} resume os registros disponíveis nesta etapa. O registro definitivo por projeto conterá URL, SHA, datas, sistema operacional, versão do Python, procedimento de instalação e versões das dependências, executor, serviços, variáveis de ambiente, comando de teste, número de testes coletados e resultado da linha de base. O fluxo será clonar e fixar a revisão, preparar o ambiente, executar a linha de base e guardar os artefatos. O tratamento de instabilidade é definido na Seção~\ref{sec:dados_coletados}.
@@ -230,11 +198,7 @@ A Tabela~\ref{tab:projetos-selecionados} registra o conjunto preliminar identifi
 \subsection{Ferramenta e Operadores}
 \label{subsec:ferramenta-operadores}
 
-% Observação 16 do orientador.
-\todo[inline, color=pink]{\textbf{Compatibilidade do MutPy (risco alto):} a versão 0.6.1 declara suporte até o Python 3.7 e usa \texttt{ast.Num} e \texttt{ast.Str}. Os projetos exigem Python $\geq$3.14 (Mealie), $\geq$3.13 (linkding), $\geq$3.12 (wger), $\geq$3.11 (changedetection.io) e $\geq$3.10 (SearXNG). 
-Quando conversamos sobre o mutpy eu não sabia que o repostório estava inativo, há 7 anos. Parece que o MutPy não é compatível com Python 3.8 ou superior. Se não houver outra ferramenta de mutação para Python, vocês terão que implementar os operadores faltantes no MutPy.}
-% Ajuste 16. Cosmic Ray como ferramenta do estudo, com compatibilidade demonstrada apenas no recorte piloto e mapeamento dos operadores efetivos.
-O estudo adotará o \textit{Cosmic Ray}. A configuração piloto do SearXNG fixa a versão 8.9.0 e documenta seu uso com Python 3.14.10 no recorte avaliado. A ferramenta permite configurar o comando de testes, inicializar e retomar sessões em SQLite e estender o conjunto de operadores por meio de um provedor local. Esses recursos apoiam o registro e a revisão de resultados por mutante. A compatibilidade da configuração final será conferida por projeto na preparação do ambiente. O MutPy foi explorado na primeira etapa e teve sua adoção substituída após a avaliação de compatibilidade e integração.\footnote{Tutorial e documentação do Cosmic Ray em \url{https://cosmic-ray.readthedocs.io/en/latest/tutorials/intro/}.}
+O estudo adotará o \textit{Cosmic Ray}. A configuração piloto do SearXNG fixa a versão 8.9.0 e documenta seu uso com Python 3.14.10 no recorte avaliado. A ferramenta permite configurar o comando de testes, inicializar e retomar sessões em SQLite e estender o conjunto de operadores por meio de um provedor local. Esses recursos apoiam o registro e a revisão de resultados por mutante. A compatibilidade da configuração final será conferida por projeto na preparação do ambiente.
 
 Serão gerados mutantes de primeira ordem. A avaliação empregará mutação forte, em que a suíte deve produzir uma falha observável após a alteração no código original \cite{ammann2016}. As famílias de operadores foram escolhidas com base na REL (Seção~\ref{subsec:operadores-utilizadas}) e em \citeonline{petrovic2021}. A implementação prevista, conforme o piloto, é:
 \begin{enumerate}
@@ -244,7 +208,8 @@ Serão gerados mutantes de primeira ordem. A avaliação empregará mutação fo
     \item \textbf{UOI.} O operador \texttt{AddNot} insere \texttt{not} nas condições que ele reconhece.
     \item \textbf{SBR.} Operador local \path{searxng_sbr/RemoveBlock}, que substitui por \texttt{pass} corpos de múltiplas linhas de cláusulas reconhecidas de \texttt{if}, \texttt{for}, \texttt{while}, \texttt{try} e \texttt{with}. O cabeçalho é preservado, assim como a avaliação da condição quando aplicável. Corpos de funções, classes e blocos na mesma linha ficam fora desse recorte.
 \end{enumerate}
-A versão final registrará os operadores habilitados, a versão da ferramenta e a revisão do provedor local. As regras serão conferidas em exemplos pequenos antes da execução definitiva.
+
+A versão final registrará os operadores habilitados e a versão da ferramenta. As regras serão conferidas em exemplos pequenos antes da execução definitiva.
 
 \subsection{Amostragem}
 \label{subsec:amostragem}
