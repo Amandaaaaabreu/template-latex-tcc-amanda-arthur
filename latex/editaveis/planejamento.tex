@@ -214,21 +214,6 @@ A versão final registrará os operadores habilitados e a versão da ferramenta.
 \subsection{Amostragem}
 \label{subsec:amostragem}
 
-% Observação 17 do orientador.
-\todo[inline, color=pink]{Tratem a amostragem como uma estratégia com início, meio e regra de decisão, não como medidas de custo espalhada.}
-% Observação 18 do orientador.
-\todo[inline, color=pink]{O que está confuso no texto atual: há quatro coisas diferentes sob a palavra "amostragem".
-- Projetos: seis, não probabilísticos. Isso é seleção (atributos 4 e 5), não entra aqui.
-- Módulos e testes: recorte por julgamento dos autores, ainda a definir.
-- Mutantes: --percentage do MutPy, com inclusão aleatória e quantidade variável entre execuções.
-- Sobreviventes a classificar: amostra estratificada por operador, descrita só na Seção 4.4.}
-% Observação 19 do orientador.
-\todo[inline, color=pink]{Pontos a serem tratados:
-(1) a população e o quadro amostral, tratando --coverage como definição da população e não como amostra;
-(2) a estratégia de amostragem em cada nível (módulos e testes, mutantes e sobreviventes a classificar), dizendo como a seleção é feita, qual taxa ou cota se usa. Os critérios de escolha dos módulos devem ser explícitos;
-(3) a regra de decisão, que diz o que fazer se o tempo previsto exceder o orçamento (primeiro reduzir os módulos, depois a taxa) e o que ficará definido antes da execução final;
-(4) a interpretação: o escore de uma amostra é uma estimativa do recorte avaliado, e deve-se reportar a fração amostrada. A amostragem dos sobreviventes deve ser definida nessa subseção, e a antiga Seção 4.4 apenas remeter a ela.}
-% Ajustes 17 a 19. Quadro amostral, recortes, ordem de redução do custo e seleção de sobreviventes.
 \paragraph{Módulos e testes.}
 Os módulos serão escolhidos intencionalmente antes da mutação, pela relevância funcional, existência de testes associados e viabilidade do ambiente. Para cada módulo, serão registrados os testes escolhidos, a regra de associação e a justificativa. A escolha dará prioridade à lógica da aplicação que possa ser exercitada por testes existentes. A Seção~\ref{sec:dados_coletados} define as exclusões de arquivos. Os candidatos a mutante serão enumerados nos módulos do recorte e filtrados pelas famílias habilitadas. O inventário resultante constitui o quadro amostral. A cobertura será medida em execução separada e não determinará a inclusão de candidatos no inventário.
 
